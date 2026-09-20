@@ -1,0 +1,524 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  color: #ffffff;
+  padding: 40px 0 100px;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: transparent;
+  pointer-events: none;
+}
+
+.container {
+  width: min(100% - 48px, 1240px);
+  margin: 0 auto;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.75fr);
+  min-height: 500px;
+  align-items: center;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding-right: 50px;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-adamd), cursive;
+  font-size: clamp(4rem, 6.5vw, 6.6rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  max-width: 510px;
+  margin: 28px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.description strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* =========================
+   CUPOS LIMITADOS
+   ========================= */
+
+.highlight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.highlightLabel {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.highlightText {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  animation: limitedPulse 4.5s ease-in-out infinite;
+}
+
+.highlightText::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -60%;
+  width: 35%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: highlightSweep 4.5s ease-in-out infinite;
+}
+
+@keyframes limitedPulse {
+  0%,
+  78%,
+  100% {
+    transform: scale(1);
+  }
+
+  82% {
+    transform: scale(1.06);
+  }
+
+  86% {
+    transform: scale(1);
+  }
+}
+
+@keyframes highlightSweep {
+  0%,
+  68% {
+    left: -60%;
+    opacity: 0;
+  }
+
+  72% {
+    opacity: 1;
+  }
+
+  88% {
+    left: 125%;
+    opacity: 1;
+  }
+
+  90%,
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+/* =========================
+   EVENTO
+   ========================= */
+
+.event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.eventItem {
+  display: flex;
+  min-width: 100px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.eventItem span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.eventItem strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   ENLACE AL LIBRO
+   ========================= */
+
+.bookLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.bookLink span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.bookLink a {
+  position: relative;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bookLink a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.7);
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.bookLink a:hover::after {
+  transform: scaleX(1);
+}
+
+/* =========================
+   BOTON DE REGISTRO
+   ========================= */
+
+.registerButton {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 32px;
+  padding: 0 24px;
+  background: #ffffff;
+  color: #0d0d18;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease;
+}
+
+.registerButton:hover {
+  transform: translateY(-2px);
+  background: #f3f3f3;
+}
+
+.registerButton:active {
+  transform: translateY(0);
+}
+
+.registerArrow {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 200ms ease;
+}
+
+.registerButton:hover .registerArrow {
+  transform: translateX(5px);
+}
+
+/* =========================
+   LIBRO
+   ========================= */
+
+.visual {
+  position: relative;
+  display: flex;
+  height: 500px;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: rgba(55, 88, 170, 0.13);
+  filter: blur(65px);
+}
+
+.book {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 390px);
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 28px 32px rgba(0, 0, 0, 0.42));
+  animation: bookFloat 5s ease-in-out infinite;
+  cursor: pointer;
+  transition:
+    filter 300ms ease,
+    transform 300ms ease;
+}
+
+@keyframes bookFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(-1.5deg);
+  }
+}
+
+@media (hover: hover) {
+  .book:hover {
+    animation-play-state: paused;
+    transform: translateY(-16px) rotate(1deg) scale(1.015);
+    filter: drop-shadow(0 38px 42px rgba(0, 0, 0, 0.5));
+  }
+}
+
+.book:active {
+  animation-play-state: paused;
+  transform: translateY(-6px) rotate(0deg) scale(0.99);
+}
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr 0.8fr;
+    min-height: 440px;
+  }
+
+  .content {
+    padding-right: 25px;
+  }
+
+  .title {
+    font-size: clamp(3.6rem, 7vw, 5.4rem);
+  }
+
+  .visual {
+    height: 440px;
+  }
+
+  .book {
+    width: min(100%, 330px);
+  }
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 767px) {
+  .section {
+    padding: 10px0 0 72px;
+    background: transparent;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .background {
+    background: transparent;
+  }
+
+  /*
+    En mobile los elementos de .content
+    pasan a formar parte directamente del
+    flujo de .main.
+  */
+
+  .main {
+    display: flex;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .content {
+    display: contents;
+    padding-right: 0;
+  }
+
+  .eyebrow {
+    order: 1;
+    margin-bottom: 16px;
+    font-size: 0.62rem;
+  }
+
+  .title {
+    order: 2;
+    font-size: clamp(3.5rem, 17vw, 3.5rem);
+    line-height: 0.82;
+  }
+
+  .description {
+    order: 3;
+    max-width: 350px;
+    margin-top: 24px;
+    font-size: 0.9rem;
+  }
+
+  .highlight {
+    order: 4;
+    margin-top: 24px;
+  }
+
+  .highlightText {
+    font-size: 1rem;
+  }
+
+  .event {
+    order: 5;
+    gap: 22px;
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+
+  .eventItem {
+    min-width: 0;
+  }
+
+  .eventItem strong {
+    font-size: 0.82rem;
+  }
+
+  .eventItem:last-child {
+    width: 100%;
+  }
+
+  /*
+    Primero aparece el libro.
+  */
+
+  .visual {
+    order: 6;
+    height: 210px;
+    margin-top: 30px;
+  }
+
+  .visual::before {
+    width: 170px;
+    height: 170px;
+  }
+
+  .book {
+    width: min(48%, 190px);
+    animation-duration: 5.5s;
+  }
+
+  /*
+    Después aparece el enlace al libro.
+  */
+
+  .bookLink {
+    order: 7;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 0;
+  }
+
+  .bookLink span {
+    font-size: 0.76rem;
+  }
+
+  .bookLink a {
+    font-size: 0.8rem;
+  }
+
+  /*
+    Finalmente aparece el botón de registro.
+  */
+
+  .registerButton {
+    order: 8;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 28px;
+    font-size: 0.72rem;
+  }
+}
+
+/* =========================
+   MOBILE PEQUEÑO
+   ========================= */
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .title {
+    font-size: 3.25rem;
+  }
+
+  .visual {
+    height: 185px;
+    margin-top: 24px;
+  }
+
+  .book {
+    width: min(52%, 175px);
+  }
+
+  .event {
+    gap: 18px;
+  }
+}

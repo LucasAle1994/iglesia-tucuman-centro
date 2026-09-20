@@ -1,0 +1,30 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  /* background-color: #0d0d18; */
+}
+
+.fixedBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/images/cuenta-regresiva/background-stars.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* =========================
+   FONDO CONTINUO MOBILE
+   ========================= */
+
+@media (max-width: 767px) {
+  .page {
+    background-image: url("/images/cuenta-regresiva/background-stars.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+  }
+}
