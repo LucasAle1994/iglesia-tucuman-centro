@@ -1,6 +1,9 @@
 import Image from "next/image";
+
 import styles from "./Challenge.module.css";
+
 import RegistrationButton from "../../componnents/RegistrationButton/RegistrationButton";
+import RegistrationCountdown from "../../componnents/RegistrationCountdown/RegistrationCountdown";
 
 export default function Challenge() {
   return (
@@ -24,10 +27,16 @@ export default function Challenge() {
             </p>
 
             <div className={styles.highlight}>
-              <span className={styles.highlightLabel}>¡Inscribete ya!</span>
+              <span className={styles.highlightLabel}>
+                ¡Inscribite ya!
+              </span>
 
-              <strong className={styles.highlightText}>Cupos limitados</strong>
+              <strong className={styles.highlightText}>
+                Cupos limitados
+              </strong>
             </div>
+
+            <RegistrationCountdown />
 
             <div className={styles.event}>
               <div className={styles.eventItem}>
@@ -58,13 +67,6 @@ export default function Challenge() {
                 <span aria-hidden="true"> ↗</span>
               </a>
             </div>
-
-            <RegistrationButton className={styles.registerButton}>
-              Quiero participar
-              <span className={styles.registerArrow} aria-hidden="true">
-                →
-              </span>
-            </RegistrationButton>
           </div>
 
           <div className={styles.visual}>
@@ -76,6 +78,11 @@ export default function Challenge() {
               className={styles.book}
             />
           </div>
+
+          <RegistrationButton className={styles.registerButton}>
+            Quiero participar
+          
+          </RegistrationButton>
         </div>
       </div>
     </section>
