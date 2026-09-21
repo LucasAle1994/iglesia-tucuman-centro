@@ -65,7 +65,7 @@
 }
 
 /* =========================
-   CUPOS LIMITADOS
+   INSCRIPCIÓN
    ========================= */
 
 .highlight {
@@ -76,18 +76,18 @@
 }
 
 .highlightLabel {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: #ffffff;
 }
 
 .highlightText {
   position: relative;
   display: inline-block;
   overflow: hidden;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: #ffffff;
@@ -158,7 +158,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 34px;
-  margin-top: 26px;
+  margin-top: 28px;
   padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.17);
 }
@@ -197,15 +197,15 @@
 }
 
 .bookLink span {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .bookLink a {
   position: relative;
   color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -224,52 +224,6 @@
 
 .bookLink a:hover::after {
   transform: scaleX(1);
-}
-
-/* =========================
-   BOTON DE REGISTRO
-   ========================= */
-
-.registerButton {
-  position: relative;
-  display: inline-flex;
-  width: fit-content;
-  min-height: 54px;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 32px;
-  padding: 0 24px;
-  background: #ffffff;
-  color: #0d0d18;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition:
-    transform 200ms ease,
-    background-color 200ms ease;
-}
-
-.registerButton:hover {
-  transform: translateY(-2px);
-  background: #f3f3f3;
-}
-
-.registerButton:active {
-  transform: translateY(0);
-}
-
-.registerArrow {
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1;
-  transition: transform 200ms ease;
-}
-
-.registerButton:hover .registerArrow {
-  transform: translateX(5px);
 }
 
 /* =========================
@@ -292,6 +246,20 @@
   border-radius: 50%;
   background: rgba(55, 88, 170, 0.13);
   filter: blur(65px);
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  z-index: 0;
+  width: 320px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.78);
+  filter: blur(8px);
+  transform: translateX(-50%);
 }
 
 .book {
@@ -334,6 +302,16 @@
 }
 
 /* =========================
+   BOTÓN DE REGISTRO
+   ========================= */
+
+.registerButton {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0;
+}
+
+/* =========================
    TABLET
    ========================= */
 
@@ -358,6 +336,11 @@
   .book {
     width: min(100%, 330px);
   }
+
+  .visual::after {
+    bottom: 48px;
+    width: 190px;
+  }
 }
 
 /* =========================
@@ -366,7 +349,7 @@
 
 @media (max-width: 767px) {
   .section {
-    padding: 10px0 0 72px;
+    padding: 50px 0 72px;
     background: transparent;
   }
 
@@ -377,12 +360,6 @@
   .background {
     background: transparent;
   }
-
-  /*
-    En mobile los elementos de .content
-    pasan a formar parte directamente del
-    flujo de .main.
-  */
 
   .main {
     display: flex;
@@ -418,6 +395,11 @@
   .highlight {
     order: 4;
     margin-top: 24px;
+    gap: 10px;
+  }
+
+  .highlightLabel {
+    font-size: 0.68rem;
   }
 
   .highlightText {
@@ -425,7 +407,7 @@
   }
 
   .event {
-    order: 5;
+    order: 6;
     gap: 22px;
     margin-top: 22px;
     padding-top: 18px;
@@ -443,12 +425,8 @@
     width: 100%;
   }
 
-  /*
-    Primero aparece el libro.
-  */
-
   .visual {
-    order: 6;
+    order: 7;
     height: 210px;
     margin-top: 30px;
   }
@@ -458,21 +436,29 @@
     height: 170px;
   }
 
+  .visual::after {
+  bottom: -15px;
+  left: 50%;
+  z-index: 0;
+  width: 145px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.9);
+  filter: blur(6px);
+  transform: translateX(-50%) scaleX(1.15);
+}
+
   .book {
     width: min(48%, 190px);
     animation-duration: 5.5s;
+    margin-top: 24px;
   }
 
-  /*
-    Después aparece el enlace al libro.
-  */
-
   .bookLink {
-    order: 7;
+    order: 8;
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
-    margin-top: 0;
+    margin-top: 20px;
   }
 
   .bookLink span {
@@ -483,12 +469,8 @@
     font-size: 0.8rem;
   }
 
-  /*
-    Finalmente aparece el botón de registro.
-  */
-
   .registerButton {
-    order: 8;
+    order: 9;
     width: 100%;
     min-height: 52px;
     margin-top: 28px;

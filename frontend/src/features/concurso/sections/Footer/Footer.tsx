@@ -5,7 +5,9 @@ import {
   FaBloggerB,
   FaInstagram,
 } from "react-icons/fa";
+
 import { FaXTwitter } from "react-icons/fa6";
+
 import styles from "./Footer.module.css";
 
 const socialLinks = [
@@ -82,7 +84,15 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <span>Iglesia Tucumán Centro</span>
+
           <span>Cuenta Regresiva · 2026</span>
+
+          <a
+            href="/admin/login"
+            className={styles.adminAccess}
+          >
+            Acceso administrativo
+          </a>
         </div>
       </div>
     </footer>
