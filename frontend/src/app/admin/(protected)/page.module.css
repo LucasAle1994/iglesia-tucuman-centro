@@ -1,0 +1,63 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  color: #1c1f26;
+}
+
+.status {
+  color: #5a5f6b;
+  font-size: 0.95rem;
+}
+
+.statusError {
+  color: #b3261e;
+  font-size: 0.95rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e4e9;
+  border-radius: 8px;
+  min-width: 220px;
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c1f26;
+}
+
+.metricLabel {
+  font-size: 0.9rem;
+  color: #5a5f6b;
+}
+
+.actionLink {
+  padding: 0.65rem 1.25rem;
+  background-color: #1c1f26;
+  color: #ffffff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
