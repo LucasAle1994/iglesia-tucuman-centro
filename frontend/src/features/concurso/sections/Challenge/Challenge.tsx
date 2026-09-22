@@ -51,7 +51,7 @@ export default function Challenge() {
 
               <div className={styles.eventItem}>
                 <span>Lugar</span>
-                <strong>Iglesia Tucumán Centro · Zoom</strong>
+                <strong>Iglesia Tucumán Centro · SUM</strong>
               </div>
             </div>
 
