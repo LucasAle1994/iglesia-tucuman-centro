@@ -5,7 +5,8 @@ import Swal from "sweetalert2";
 import "./RegistrationModal.css";
 
 interface RegistrationFormData {
-  fullName: string;
+  firstName: string;
+  lastName: string;
   church: string;
   age: number;
   phone: string;
@@ -18,7 +19,10 @@ export default function RegistrationModal() {
       openRegistrationModal();
     };
 
-    window.addEventListener("open-registration-modal", handleOpenModal);
+    window.addEventListener(
+      "open-registration-modal",
+      handleOpenModal,
+    );
 
     return () => {
       window.removeEventListener(
@@ -29,20 +33,34 @@ export default function RegistrationModal() {
   }, []);
 
   const openRegistrationModal = async () => {
-    const result = await Swal.fire({
+    const result = await Swal.fire<RegistrationFormData>({
       title: "Quiero participar",
       html: `
         <div class="registration-form">
+
           <div class="registration-field">
-            <label for="registration-full-name">
-              Nombre y Apellido
+            <label for="registration-first-name">
+              Nombre
             </label>
             <input
-              id="registration-full-name"
+              id="registration-first-name"
               class="swal2-input"
               type="text"
-              placeholder="Tu nombre y apellido"
-              autocomplete="name"
+              placeholder="Tu nombre"
+              autocomplete="given-name"
+            />
+          </div>
+
+          <div class="registration-field">
+            <label for="registration-last-name">
+              Apellido
+            </label>
+            <input
+              id="registration-last-name"
+              class="swal2-input"
+              type="text"
+              placeholder="Tu apellido"
+              autocomplete="family-name"
             />
           </div>
 
@@ -101,14 +119,15 @@ export default function RegistrationModal() {
               inputmode="email"
             />
           </div>
+
         </div>
       `,
-
       confirmButtonText: "Registrarme",
       cancelButtonText: "Cancelar",
       showCancelButton: true,
-
       focusConfirm: false,
+      showLoaderOnConfirm: true,
+      allowOutsideClick: () => !Swal.isLoading(),
 
       customClass: {
         popup: "registration-popup",
@@ -120,10 +139,16 @@ export default function RegistrationModal() {
 
       buttonsStyling: false,
 
-      preConfirm: () => {
-        const fullName = (
+      preConfirm: async () => {
+        const firstName = (
           document.getElementById(
-            "registration-full-name",
+            "registration-first-name",
+          ) as HTMLInputElement
+        )?.value.trim();
+
+        const lastName = (
+          document.getElementById(
+            "registration-last-name",
           ) as HTMLInputElement
         )?.value.trim();
 
@@ -153,9 +178,20 @@ export default function RegistrationModal() {
 
         const age = Number(ageValue);
 
-        if (!fullName) {
+        // =========================
+        // VALIDACIONES
+        // =========================
+
+        if (!firstName) {
           Swal.showValidationMessage(
-            "Ingresá tu nombre y apellido.",
+            "Ingresá tu nombre.",
+          );
+          return false;
+        }
+
+        if (!lastName) {
+          Swal.showValidationMessage(
+            "Ingresá tu apellido.",
           );
           return false;
         }
@@ -167,7 +203,12 @@ export default function RegistrationModal() {
           return false;
         }
 
-        if (!ageValue || !Number.isInteger(age) || age < 1 || age > 120) {
+        if (
+          !ageValue ||
+          !Number.isInteger(age) ||
+          age < 1 ||
+          age > 120
+        ) {
           Swal.showValidationMessage(
             "Ingresá una edad válida.",
           );
@@ -199,14 +240,79 @@ export default function RegistrationModal() {
         }
 
         const data: RegistrationFormData = {
-          fullName,
+          firstName,
+          lastName,
           church,
           age,
           phone,
           email,
         };
 
-        return data;
+        // =========================
+        // ENVÍO AL BACKEND
+        // =========================
+
+        try {
+          const response = await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}/participants`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(data),
+            },
+          );
+
+          // =========================
+          // EMAIL YA REGISTRADO
+          // =========================
+
+          if (response.status === 409) {
+            Swal.showValidationMessage(
+              "Este correo electrónico ya está registrado.",
+            );
+
+            return false;
+          }
+
+          // =========================
+          // DATOS INVÁLIDOS
+          // =========================
+
+          if (response.status === 400) {
+            Swal.showValidationMessage(
+              "Revisá los datos ingresados e intentá nuevamente.",
+            );
+
+            return false;
+          }
+
+          // =========================
+          // OTRO ERROR DEL SERVIDOR
+          // =========================
+
+          if (!response.ok) {
+            Swal.showValidationMessage(
+              "No pudimos completar la inscripción. Intentá nuevamente.",
+            );
+
+            return false;
+          }
+
+          return data;
+        } catch (error) {
+          console.error(
+            "Error al registrar participante:",
+            error,
+          );
+
+          Swal.showValidationMessage(
+            "No se pudo conectar con el servidor. Intentá nuevamente.",
+          );
+
+          return false;
+        }
       },
     });
 
@@ -214,7 +320,9 @@ export default function RegistrationModal() {
       return;
     }
 
-    console.log("Datos de inscripción:", result.value);
+    // =========================
+    // REGISTRO EXITOSO
+    // =========================
 
     await Swal.fire({
       icon: "success",
