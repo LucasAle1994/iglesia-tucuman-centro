@@ -26,7 +26,7 @@ import { SeederModule } from './seeder/seeder.module';
           rejectUnauthorized: false,
         },
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
       }),
     }),
 
