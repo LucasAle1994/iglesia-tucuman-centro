@@ -5,6 +5,7 @@ import { ParticipantModule } from './participants/participants.module';
 import { AdminsModule } from './admins/admins.module';
 import { AuthModule } from './auth/auth.module';
 import { SeederModule } from './seeder/seeder.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { SeederModule } from './seeder/seeder.module';
           rejectUnauthorized: false,
         },
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
       }),
     }),
 
@@ -34,6 +35,7 @@ import { SeederModule } from './seeder/seeder.module';
     AdminsModule,
     AuthModule,
     SeederModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
