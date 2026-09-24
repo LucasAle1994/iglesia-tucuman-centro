@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Get,
   HttpCode,
@@ -7,7 +8,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import {
+  ApiBadRequestResponse,
   ApiBearerAuth,
+  ApiBody,
   ApiConflictResponse,
   ApiCreatedResponse,
   ApiNotFoundResponse,
@@ -18,6 +21,8 @@ import {
 } from '@nestjs/swagger';
 
 import { GameStatusResponseDto } from './dto/game-status-response.dto';
+import { JoinGameDto } from './dto/join-game.dto';
+import { JoinGameResponseDto } from './dto/join-game-response.dto';
 import { GameService } from './game.service';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -118,5 +123,34 @@ export class GameController {
   })
   async finish(): Promise<GameStatusResponseDto> {
     return this.gameService.finish();
+  }
+
+  @Post('join')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Ingresar al concurso',
+    description:
+      'Permite que un participante ya registrado ingrese al concurso mediante su correo electrónico.',
+  })
+  @ApiBody({ type: JoinGameDto })
+  @ApiCreatedResponse({
+    description: 'El participante ingresó al concurso correctamente.',
+    type: JoinGameResponseDto,
+  })
+  @ApiBadRequestResponse({
+    description: 'Los datos enviados no son válidos.',
+  })
+  @ApiNotFoundResponse({
+    description:
+      'No existe un participante registrado con ese correo electrónico o no existe ningún concurso.',
+  })
+  @ApiConflictResponse({
+    description:
+      'El concurso ya finalizó o el participante ya ingresó a este concurso.',
+  })
+  async join(
+    @Body() joinGameDto: JoinGameDto,
+  ): Promise<JoinGameResponseDto> {
+    return this.gameService.join(joinGameDto);
   }
 }

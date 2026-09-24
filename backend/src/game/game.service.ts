@@ -5,14 +5,23 @@ import {
 } from '@nestjs/common';
 
 import { GameStatusResponseDto } from './dto/game-status-response.dto';
+import { JoinGameDto } from './dto/join-game.dto';
+import { JoinGameResponseDto } from './dto/join-game-response.dto';
 import { GameStatus } from './entities/enums/game-status.enum';
 import { Game } from './entities/game.entity';
+import { GameParticipationRepository } from './game-participation.repository';
 import { GameRepository } from './game.repository';
 
-// La lógica de preguntas, respuestas, participantes y ranking se implementará en próximos sprints.
+import { ParticipantService } from '../participants/participants.service';
+
+// La lógica de preguntas, respuestas y ranking se implementará en próximos sprints.
 @Injectable()
 export class GameService {
-  constructor(private readonly gameRepository: GameRepository) {}
+  constructor(
+    private readonly gameRepository: GameRepository,
+    private readonly gameParticipationRepository: GameParticipationRepository,
+    private readonly participantService: ParticipantService,
+  ) {}
 
   async create(): Promise<GameStatusResponseDto> {
     const runningGame = await this.gameRepository.findByStatus(
@@ -102,6 +111,59 @@ export class GameService {
     const game = await this.gameRepository.save(runningGame);
 
     return this.toStatusResponseDto(game);
+  }
+
+  async join(joinGameDto: JoinGameDto): Promise<JoinGameResponseDto> {
+    const email = joinGameDto.email.trim().toLowerCase();
+
+    const participant = await this.participantService.findByEmail(email);
+
+    if (!participant) {
+      throw new NotFoundException(
+        'No existe un participante registrado con este correo electrónico.',
+      );
+    }
+
+    const game = await this.getCurrentGame();
+
+    if (!game) {
+      throw new NotFoundException('No existe ningún concurso registrado.');
+    }
+
+    if (game.status === GameStatus.FINISHED) {
+      throw new ConflictException(
+        'El concurso ya finalizó, no es posible ingresar.',
+      );
+    }
+
+    const existingParticipation =
+      await this.gameParticipationRepository.findByGameAndParticipant(
+        game.id,
+        participant.id,
+      );
+
+    if (existingParticipation) {
+      throw new ConflictException(
+        'El participante ya ingresó a este concurso.',
+      );
+    }
+
+    const participation = await this.gameParticipationRepository.create({
+      gameId: game.id,
+      participantId: participant.id,
+      startedAt: null,
+      finishedAt: null,
+      correctAnswers: 0,
+      answeredQuestions: 0,
+      usedTime: 0,
+    });
+
+    return {
+      participationId: participation.id,
+      gameId: game.id,
+      participantId: participant.id,
+      gameStatus: game.status,
+    };
   }
 
   private async getCurrentGame(): Promise<Game | null> {
