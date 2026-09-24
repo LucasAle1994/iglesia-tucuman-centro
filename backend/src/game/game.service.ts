@@ -7,6 +7,7 @@ import {
 import { GameStatusResponseDto } from './dto/game-status-response.dto';
 import { JoinGameDto } from './dto/join-game.dto';
 import { JoinGameResponseDto } from './dto/join-game-response.dto';
+import { StartGameParticipationResponseDto } from './dto/start-game-participation-response.dto';
 import { GameStatus } from './entities/enums/game-status.enum';
 import { Game } from './entities/game.entity';
 import { GameParticipationRepository } from './game-participation.repository';
@@ -162,6 +163,52 @@ export class GameService {
       participationId: participation.id,
       gameId: game.id,
       participantId: participant.id,
+      gameStatus: game.status,
+    };
+  }
+
+  async startParticipation(
+    participationId: string,
+  ): Promise<StartGameParticipationResponseDto> {
+    const participation =
+      await this.gameParticipationRepository.findById(participationId);
+
+    if (!participation) {
+      throw new NotFoundException('La participación indicada no existe.');
+    }
+
+    const game = await this.gameRepository.findById(participation.gameId);
+
+    if (!game) {
+      throw new NotFoundException(
+        'No existe el concurso asociado a esta participación.',
+      );
+    }
+
+    if (game.status === GameStatus.READY) {
+      throw new ConflictException('El concurso todavía no comenzó.');
+    }
+
+    if (game.status === GameStatus.FINISHED) {
+      throw new ConflictException('El concurso ya finalizó.');
+    }
+
+    if (participation.startedAt) {
+      throw new ConflictException(
+        'El participante ya comenzó su participación.',
+      );
+    }
+
+    participation.startedAt = new Date();
+
+    const savedParticipation =
+      await this.gameParticipationRepository.save(participation);
+
+    return {
+      participationId: savedParticipation.id,
+      gameId: savedParticipation.gameId,
+      participantId: savedParticipation.participantId,
+      startedAt: savedParticipation.startedAt as Date,
       gameStatus: game.status,
     };
   }

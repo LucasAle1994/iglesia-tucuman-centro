@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Param,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -16,6 +17,7 @@ import {
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
+  ApiParam,
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
@@ -23,6 +25,7 @@ import {
 import { GameStatusResponseDto } from './dto/game-status-response.dto';
 import { JoinGameDto } from './dto/join-game.dto';
 import { JoinGameResponseDto } from './dto/join-game-response.dto';
+import { StartGameParticipationResponseDto } from './dto/start-game-participation-response.dto';
 import { GameService } from './game.service';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -152,5 +155,35 @@ export class GameController {
     @Body() joinGameDto: JoinGameDto,
   ): Promise<JoinGameResponseDto> {
     return this.gameService.join(joinGameDto);
+  }
+
+  @Post('participations/:participationId/start')
+  @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({
+    summary: 'Iniciar una participación',
+    description:
+      'Registra el momento en que el participante comienza a jugar. El concurso debe estar en curso (RUNNING).',
+  })
+  @ApiParam({
+    name: 'participationId',
+    description: 'Identificador de la participación.',
+    format: 'uuid',
+  })
+  @ApiCreatedResponse({
+    description: 'La participación se inició correctamente.',
+    type: StartGameParticipationResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description:
+      'La participación indicada no existe o no existe el concurso asociado.',
+  })
+  @ApiConflictResponse({
+    description:
+      'El concurso todavía no comenzó, ya finalizó, o el participante ya había iniciado su participación.',
+  })
+  async startParticipation(
+    @Param('participationId') participationId: string,
+  ): Promise<StartGameParticipationResponseDto> {
+    return this.gameService.startParticipation(participationId);
   }
 }

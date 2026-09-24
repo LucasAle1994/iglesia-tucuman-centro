@@ -23,6 +23,20 @@ export class GameParticipationRepository {
     });
   }
 
+  async findById(id: string): Promise<GameParticipation | null> {
+    return this.repository.findOne({
+      where: {
+        id,
+      },
+    });
+  }
+
+  async save(
+    participation: GameParticipation,
+  ): Promise<GameParticipation> {
+    return this.repository.save(participation);
+  }
+
   async create(
     participationData: Partial<GameParticipation>,
   ): Promise<GameParticipation> {
