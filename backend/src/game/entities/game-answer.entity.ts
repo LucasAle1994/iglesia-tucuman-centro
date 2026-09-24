@@ -25,9 +25,13 @@ export class GameAnswer extends BaseEntity {
   })
   gameParticipationId!: string;
 
-  @ManyToOne(() => GameParticipation, (participation) => participation.answers, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => GameParticipation,
+    (participation) => participation.answers,
+    {
+      onDelete: 'CASCADE',
+    },
+  )
   @JoinColumn({ name: 'game_participation_id' })
   gameParticipation!: GameParticipation;
 
@@ -88,13 +92,13 @@ export class GameAnswer extends BaseEntity {
 
   @ApiProperty({
     description:
-      'Tiempo utilizado para responder la pregunta, en milisegundos (ej. 12245 = 12.245 segundos).',
-    example: 12245,
+      'Tiempo utilizado para responder la pregunta, en milisegundos.',
+    example: 12450,
     nullable: true,
   })
   @Column({
     name: 'response_time',
-    type: 'integer',
+    type: 'smallint',
     nullable: true,
   })
   responseTime!: number | null;

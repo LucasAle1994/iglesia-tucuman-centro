@@ -10,6 +10,7 @@ import { GameParticipationRepository } from './game-participation.repository';
 import { GameQuestionRepository } from './game-question.repository';
 import { GameRepository } from './game.repository';
 import { GameService } from './game.service';
+import { GameAnswerRepository } from './game-answer.repository';
 
 import { ParticipantModule } from '../participants/participants.module';
 
@@ -29,6 +30,7 @@ import { ParticipantModule } from '../participants/participants.module';
     GameRepository,
     GameQuestionRepository,
     GameParticipationRepository,
+    GameAnswerRepository,
   ],
   exports: [GameService, GameQuestionRepository],
 })
