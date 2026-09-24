@@ -66,7 +66,8 @@ export class GameParticipation extends BaseEntity {
   startedAt!: Date | null;
 
   @ApiProperty({
-    description: 'Fecha y hora en que el participante finalizó su participación.',
+    description:
+      'Fecha y hora en que el participante finalizó su participación.',
     example: '2026-09-20T22:42:00.000Z',
     nullable: true,
   })
@@ -100,8 +101,8 @@ export class GameParticipation extends BaseEntity {
   answeredQuestions!: number;
 
   @ApiProperty({
-    description: 'Tiempo total utilizado por el participante, en segundos.',
-    example: 480,
+    description: 'Tiempo total utilizado por el participante, en milisegundos.',
+    example: 480000,
   })
   @Column({
     name: 'used_time',

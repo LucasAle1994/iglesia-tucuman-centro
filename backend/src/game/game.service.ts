@@ -7,19 +7,26 @@ import {
 import { GameStatusResponseDto } from './dto/game-status-response.dto';
 import { JoinGameDto } from './dto/join-game.dto';
 import { JoinGameResponseDto } from './dto/join-game-response.dto';
+import { StartGameParticipationResponseDto } from './dto/start-game-participation-response.dto';
 import { GameStatus } from './entities/enums/game-status.enum';
 import { Game } from './entities/game.entity';
 import { GameParticipationRepository } from './game-participation.repository';
 import { GameRepository } from './game.repository';
+import { GameQuestionResponseDto } from './dto/game-question-response.dto';
+import { GameQuestionRepository } from './game-question.repository';
+import { AnswerGameQuestionDto } from './dto/answer-game-question.dto';
+import { AnswerGameQuestionResponseDto } from './dto/answer-game-question-response.dto';
+import { GameAnswerRepository } from './game-answer.repository';
 
 import { ParticipantService } from '../participants/participants.service';
 
-// La lógica de preguntas, respuestas y ranking se implementará en próximos sprints.
 @Injectable()
 export class GameService {
   constructor(
     private readonly gameRepository: GameRepository,
     private readonly gameParticipationRepository: GameParticipationRepository,
+    private readonly gameQuestionRepository: GameQuestionRepository,
+    private readonly gameAnswerRepository: GameAnswerRepository,
     private readonly participantService: ParticipantService,
   ) {}
 
@@ -34,9 +41,7 @@ export class GameService {
       );
     }
 
-    const readyGame = await this.gameRepository.findByStatus(
-      GameStatus.READY,
-    );
+    const readyGame = await this.gameRepository.findByStatus(GameStatus.READY);
 
     if (readyGame) {
       throw new ConflictException(
@@ -76,9 +81,7 @@ export class GameService {
       throw new ConflictException('Ya existe un concurso en curso.');
     }
 
-    const readyGame = await this.gameRepository.findByStatus(
-      GameStatus.READY,
-    );
+    const readyGame = await this.gameRepository.findByStatus(GameStatus.READY);
 
     if (!readyGame) {
       throw new NotFoundException(
@@ -166,6 +169,52 @@ export class GameService {
     };
   }
 
+  async startParticipation(
+    participationId: string,
+  ): Promise<StartGameParticipationResponseDto> {
+    const participation =
+      await this.gameParticipationRepository.findById(participationId);
+
+    if (!participation) {
+      throw new NotFoundException('La participación indicada no existe.');
+    }
+
+    const game = await this.gameRepository.findById(participation.gameId);
+
+    if (!game) {
+      throw new NotFoundException(
+        'No existe el concurso asociado a esta participación.',
+      );
+    }
+
+    if (game.status === GameStatus.READY) {
+      throw new ConflictException('El concurso todavía no comenzó.');
+    }
+
+    if (game.status === GameStatus.FINISHED) {
+      throw new ConflictException('El concurso ya finalizó.');
+    }
+
+    if (participation.startedAt) {
+      throw new ConflictException(
+        'El participante ya comenzó su participación.',
+      );
+    }
+
+    participation.startedAt = new Date();
+
+    const savedParticipation =
+      await this.gameParticipationRepository.save(participation);
+
+    return {
+      participationId: savedParticipation.id,
+      gameId: savedParticipation.gameId,
+      participantId: savedParticipation.participantId,
+      startedAt: savedParticipation.startedAt as Date,
+      gameStatus: game.status,
+    };
+  }
+
   private async getCurrentGame(): Promise<Game | null> {
     const runningGame = await this.gameRepository.findByStatus(
       GameStatus.RUNNING,
@@ -175,9 +224,7 @@ export class GameService {
       return runningGame;
     }
 
-    const readyGame = await this.gameRepository.findByStatus(
-      GameStatus.READY,
-    );
+    const readyGame = await this.gameRepository.findByStatus(GameStatus.READY);
 
     if (readyGame) {
       return readyGame;
@@ -192,6 +239,276 @@ export class GameService {
       status: game.status,
       startedAt: game.startedAt,
       finishedAt: game.finishedAt,
+    };
+  }
+
+  async getCurrentQuestion(
+    participationId: string,
+  ): Promise<GameQuestionResponseDto> {
+    const participation =
+      await this.gameParticipationRepository.findById(participationId);
+
+    if (!participation) {
+      throw new NotFoundException('La participación indicada no existe.');
+    }
+
+    const game = await this.gameRepository.findById(participation.gameId);
+
+    if (!game) {
+      throw new NotFoundException(
+        'No existe el concurso asociado a esta participación.',
+      );
+    }
+
+    if (game.status !== GameStatus.RUNNING) {
+      throw new ConflictException('El concurso no está actualmente en curso.');
+    }
+
+    if (!participation.startedAt) {
+      throw new ConflictException('La participación todavía no comenzó.');
+    }
+
+    const nextOrder = participation.answeredQuestions + 1;
+
+    const question = await this.gameQuestionRepository.findByGameAndOrder(
+      game.id,
+      nextOrder,
+    );
+
+    if (!question) {
+      throw new NotFoundException(
+        'No existe una pregunta pendiente para esta participación.',
+      );
+    }
+
+    const totalQuestions = await this.gameQuestionRepository.countByGameId(
+      game.id,
+    );
+
+    let questionStartedAt: Date;
+
+    if (question.order === 1) {
+      questionStartedAt = participation.startedAt;
+    } else {
+      const previousQuestion =
+        await this.gameQuestionRepository.findByGameAndOrder(
+          game.id,
+          question.order - 1,
+        );
+
+      if (!previousQuestion) {
+        throw new ConflictException(
+          'No se pudo determinar la pregunta anterior.',
+        );
+      }
+
+      const previousAnswer =
+        await this.gameAnswerRepository.findByParticipationAndQuestion(
+          participation.id,
+          previousQuestion.id,
+        );
+
+      if (!previousAnswer) {
+        throw new ConflictException(
+          'No se pudo determinar el inicio de la pregunta actual.',
+        );
+      }
+
+      if (!previousAnswer.answeredAt) {
+        throw new ConflictException(
+          'La respuesta anterior no tiene registrada la fecha de respuesta.',
+        );
+      }
+
+      questionStartedAt = previousAnswer.answeredAt;
+    }
+
+    return {
+      participationId: participation.id,
+      questionId: question.id,
+      question: question.question,
+      optionA: question.optionA,
+      optionB: question.optionB,
+      optionC: question.optionC,
+      optionD: question.optionD,
+      order: question.order,
+      totalQuestions,
+      questionStartedAt,
+      timeLimit: 30,
+    };
+  }
+
+  async answerQuestion(
+    participationId: string,
+    answerGameQuestionDto: AnswerGameQuestionDto,
+  ): Promise<AnswerGameQuestionResponseDto> {
+    const participation =
+      await this.gameParticipationRepository.findById(participationId);
+
+    if (!participation) {
+      throw new NotFoundException('La participación indicada no existe.');
+    }
+
+    const game = await this.gameRepository.findById(participation.gameId);
+
+    if (!game) {
+      throw new NotFoundException(
+        'No existe el concurso asociado a esta participación.',
+      );
+    }
+
+    if (game.status !== GameStatus.RUNNING) {
+      throw new ConflictException('El concurso no está actualmente en curso.');
+    }
+
+    if (!participation.startedAt) {
+      throw new ConflictException('La participación todavía no comenzó.');
+    }
+
+    const question = await this.gameQuestionRepository.findById(
+      answerGameQuestionDto.questionId,
+    );
+
+    if (!question) {
+      throw new NotFoundException('La pregunta indicada no existe.');
+    }
+
+    if (question.gameId !== game.id) {
+      throw new ConflictException(
+        'La pregunta no pertenece al concurso de esta participación.',
+      );
+    }
+
+    const expectedOrder = participation.answeredQuestions + 1;
+
+    if (question.order !== expectedOrder) {
+      throw new ConflictException(
+        'La pregunta indicada no corresponde a la pregunta actual.',
+      );
+    }
+
+    const existingAnswer =
+      await this.gameAnswerRepository.findByParticipationAndQuestion(
+        participation.id,
+        question.id,
+      );
+
+    if (existingAnswer) {
+      throw new ConflictException('Esta pregunta ya fue respondida.');
+    }
+
+    const timeLimit = 30 * 1000;
+
+    let questionStartTime: number;
+
+    if (question.order === 1) {
+      questionStartTime = participation.startedAt.getTime();
+    } else {
+      const previousQuestion =
+        await this.gameQuestionRepository.findByGameAndOrder(
+          game.id,
+          question.order - 1,
+        );
+
+      if (!previousQuestion) {
+        throw new ConflictException(
+          'No se pudo determinar la pregunta anterior.',
+        );
+      }
+
+      const previousAnswer =
+        await this.gameAnswerRepository.findByParticipationAndQuestion(
+          participation.id,
+          previousQuestion.id,
+        );
+
+      if (!previousAnswer) {
+        throw new ConflictException(
+          'No se pudo determinar el inicio de la pregunta actual.',
+        );
+      }
+
+      if (!previousAnswer.answeredAt) {
+        throw new ConflictException(
+          'La respuesta anterior no tiene registrada la fecha de respuesta.',
+        );
+      }
+
+      questionStartTime = previousAnswer.answeredAt.getTime();
+    }
+
+    const now = Date.now();
+
+    const elapsedTime = now - questionStartTime;
+
+    if (elapsedTime < 0) {
+      throw new ConflictException('La pregunta todavía no está disponible.');
+    }
+
+    /**
+     * Si pasaron los 30 segundos, la pregunta se considera
+     * automáticamente no respondida.
+     *
+     * El timeout se fija exactamente en questionStartTime + 30s
+     * para que la demora de red no afecte el tiempo utilizado.
+     */
+    const timedOut = elapsedTime >= timeLimit;
+
+    if (!timedOut && answerGameQuestionDto.selectedOption === null) {
+      throw new ConflictException(
+        'La pregunta todavía tiene tiempo disponible para responder.',
+      );
+    }
+
+    const responseTime = timedOut ? timeLimit : elapsedTime;
+
+    const answeredAt = timedOut
+      ? new Date(questionStartTime + timeLimit)
+      : new Date(now);
+
+    const isCorrect =
+      !timedOut &&
+      answerGameQuestionDto.selectedOption !== null &&
+      question.correctOption === answerGameQuestionDto.selectedOption;
+
+    await this.gameAnswerRepository.create({
+      gameParticipationId: participation.id,
+      gameQuestionId: question.id,
+      selectedOption: timedOut ? null : answerGameQuestionDto.selectedOption,
+      isCorrect,
+      answeredAt,
+      responseTime,
+    });
+
+    participation.answeredQuestions += 1;
+
+    if (isCorrect) {
+      participation.correctAnswers += 1;
+    }
+
+    participation.usedTime += responseTime;
+
+    const totalQuestions = await this.gameQuestionRepository.countByGameId(
+      game.id,
+    );
+
+    const finished = participation.answeredQuestions >= totalQuestions;
+
+    if (finished) {
+      participation.finishedAt = answeredAt;
+    }
+
+    await this.gameParticipationRepository.save(participation);
+
+    return {
+      participationId: participation.id,
+      questionId: question.id,
+      isCorrect,
+      responseTime,
+      answeredQuestions: participation.answeredQuestions,
+      correctAnswers: participation.correctAnswers,
+      usedTime: participation.usedTime,
+      finished,
     };
   }
 }
