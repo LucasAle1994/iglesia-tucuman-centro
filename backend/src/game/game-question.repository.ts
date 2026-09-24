@@ -26,4 +26,23 @@ export class GameQuestionRepository {
 
     return this.repository.save(questions);
   }
+
+  async findByGameAndOrder(
+    gameId: string,
+    order: number,
+  ): Promise<GameQuestion | null> {
+    return this.repository.findOne({
+      where: {
+        gameId,
+        order,
+      },
+    });
+  }
+  async findById(id: string): Promise<GameQuestion | null> {
+  return this.repository.findOne({
+    where: {
+      id,
+    },
+  });
+}
 }
