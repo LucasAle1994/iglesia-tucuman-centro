@@ -54,6 +54,10 @@ export class GameService {
     return this.toStatusResponseDto(game);
   }
 
+  async findReadyGame(): Promise<Game | null> {
+    return this.gameRepository.findByStatus(GameStatus.READY);
+  }
+
   async start(): Promise<GameStatusResponseDto> {
     const runningGame = await this.gameRepository.findByStatus(
       GameStatus.RUNNING,
