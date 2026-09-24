@@ -50,6 +50,10 @@ export class ParticipantService {
     );
   }
 
+  async findByEmail(email: string): Promise<Participant | null> {
+    return this.participantRepository.findByEmail(email);
+  }
+
   private toResponseDto(
     participant: Participant,
   ): ParticipantResponseDto {
