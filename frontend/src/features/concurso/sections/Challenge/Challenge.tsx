@@ -41,12 +41,12 @@ export default function Challenge() {
             <div className={styles.event}>
               <div className={styles.eventItem}>
                 <span>Fecha</span>
-                <strong>03/10/2026</strong>
+                <strong>10/10/2026</strong>
               </div>
 
               <div className={styles.eventItem}>
                 <span>Hora</span>
-                <strong>18:00 hs</strong>
+                <strong>19:00 hs</strong>
               </div>
 
               <div className={styles.eventItem}>

@@ -89,7 +89,7 @@ export default function RegistrationCountdown({
   return (
     <div className={styles.countdown}>
       <p className={styles.message}>
-        Tenés tiempo para inscribirte hasta el 30 de septiembre
+        Tenés tiempo para inscribirte hasta el 03 de octubre
       </p>
 
       <div className={styles.timer}>

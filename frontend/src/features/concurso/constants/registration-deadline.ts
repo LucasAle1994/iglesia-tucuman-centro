@@ -1,5 +1,5 @@
 export const REGISTRATION_DEADLINE = new Date(
-  "2026-10-01T02:59:59.999Z",
+  "2026-10-04T02:59:59.999Z",
 );
 
 export function isRegistrationClosed(): boolean {
