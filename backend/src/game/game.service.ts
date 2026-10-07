@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  InternalServerErrorException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -19,6 +20,9 @@ import { AnswerGameQuestionResponseDto } from './dto/answer-game-question-respon
 import { GameAnswerRepository } from './game-answer.repository';
 
 import { ParticipantService } from '../participants/participants.service';
+import { gameQuestionsSeed } from '../seeder/data/game-questions.data';
+
+const EXPECTED_GAME_QUESTIONS_COUNT = 24;
 
 @Injectable()
 export class GameService {
@@ -49,11 +53,29 @@ export class GameService {
       );
     }
 
+    if (
+      gameQuestionsSeed.length !== EXPECTED_GAME_QUESTIONS_COUNT ||
+      gameQuestionsSeed.some(
+        (question, index) => question.order !== index + 1,
+      )
+    ) {
+      throw new InternalServerErrorException(
+        'El seed del concurso debe contener exactamente 24 preguntas ordenadas del 1 al 24.',
+      );
+    }
+
     const game = await this.gameRepository.create({
       status: GameStatus.READY,
       startedAt: null,
       finishedAt: null,
     });
+
+    await this.gameQuestionRepository.createMany(
+      gameQuestionsSeed.map((question) => ({
+        ...question,
+        gameId: game.id,
+      })),
+    );
 
     return this.toStatusResponseDto(game);
   }
