@@ -70,6 +70,18 @@ export class Game extends BaseEntity {
   })
   winnerPresentationStartedAt!: Date | null;
 
+    @ApiProperty({
+    description: 'Indica si el botón JUGAR está visible en la landing.',
+    example: false,
+    default: false,
+  })
+  @Column({
+    name: 'play_button_enabled',
+    type: 'boolean',
+    default: false,
+  })
+  playButtonEnabled!: boolean;
+
   @OneToMany(() => GameQuestion, (question) => question.game)
   questions!: GameQuestion[];
 
