@@ -33,8 +33,8 @@ import { ParticipationSessionResponseDto } from './dto/participation-session-res
 import { ParticipantService } from '../participants/participants.service';
 import { gameQuestionsSeed } from '../seeder/data/game-questions.data';
 
-const EXPECTED_GAME_QUESTIONS_COUNT = 24;
-const GAME_DURATION_MS = 10 * 60 * 1000;
+const EXPECTED_GAME_QUESTIONS_COUNT = 30;
+const GAME_DURATION_MS = 15 * 60 * 1000;
 const GAME_DEADLINE_CHECK_INTERVAL_MS = 1000;
 
 @Injectable()
@@ -126,6 +126,34 @@ export class GameService implements OnModuleInit, OnModuleDestroy {
 
     return this.toStatusResponseDto(game);
   }
+
+  
+  async getPlayButtonStatus(): Promise<{ enabled: boolean }> {
+    const game = await this.getCurrentGame();
+
+    return {
+      enabled: game?.playButtonEnabled ?? false,
+    };
+  }
+
+  async setPlayButtonStatus(
+    enabled: boolean,
+  ): Promise<{ enabled: boolean }> {
+    const game = await this.getCurrentGame();
+
+    if (!game) {
+      throw new NotFoundException(
+        'No existe ningún concurso preparado.',
+      );
+    }
+
+    game.playButtonEnabled = enabled;
+
+    await this.gameRepository.save(game);
+
+    return { enabled: game.playButtonEnabled };
+  }
+
 
   async revealResults(): Promise<GameStatusResponseDto> {
     const game = await this.getCurrentGame();

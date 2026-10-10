@@ -5,6 +5,7 @@ import {
   HttpCode,
   HttpStatus,
   Param,
+  Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -35,6 +36,7 @@ import { GameResultsResponseDto } from './dto/game-results-response.dto';
 import { GameHistoryEntryDto } from './dto/game-history-entry.dto';
 import { GameHistoryResultsResponseDto } from './dto/game-history-results-response.dto';
 import { ParticipationSessionResponseDto } from './dto/participation-session-response.dto';
+import { UpdatePlayButtonDto } from './dto/update-play-button.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
@@ -123,6 +125,40 @@ async answerQuestion(
   async getStatus(): Promise<GameStatusResponseDto> {
     return this.gameService.getStatus();
   }
+
+  
+  @Get('play-button')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Consultar si el botón JUGAR está habilitado',
+  })
+  @ApiOkResponse({
+    description: 'Configuración actual del botón JUGAR.',
+  })
+  async getPlayButtonStatus(): Promise<{ enabled: boolean }> {
+    return this.gameService.getPlayButtonStatus();
+  }
+
+  @Patch('play-button')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Activar o desactivar el botón JUGAR',
+  })
+  @ApiBody({ type: UpdatePlayButtonDto })
+  @ApiOkResponse({
+    description: 'Configuración del botón JUGAR actualizada.',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'El token de autenticación no es válido o no fue proporcionado.',
+  })
+  async setPlayButtonStatus(
+    @Body() dto: UpdatePlayButtonDto,
+  ): Promise<{ enabled: boolean }> {
+    return this.gameService.setPlayButtonStatus(dto.enabled);
+  }
+
 
   @Get('results')
   @HttpCode(HttpStatus.OK)

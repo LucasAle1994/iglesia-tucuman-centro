@@ -113,3 +113,20 @@ export function disqualifyParticipation(
     },
   );
 }
+
+export interface PlayButtonStatus {
+  enabled: boolean;
+}
+
+export function getPlayButtonStatus(): Promise<PlayButtonStatus> {
+  return apiFetch<PlayButtonStatus>("/game/play-button");
+}
+
+export function setPlayButtonStatus(
+  enabled: boolean,
+): Promise<PlayButtonStatus> {
+  return apiFetch<PlayButtonStatus>("/game/play-button", {
+    method: "PATCH",
+    body: JSON.stringify({ enabled }),
+  });
+}
