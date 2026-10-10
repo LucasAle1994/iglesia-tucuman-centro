@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +11,9 @@ import {
   finishGame,
   getGameHistoryResults,
   getGameStatus,
+  getPlayButtonStatus,
   revealGameResults,
+  setPlayButtonStatus,
   startWinnerPresentation,
   startGame,
 } from "@/lib/api/game";
@@ -43,6 +46,7 @@ function getValidPresentationTimestamp(
 
 export default function AdminGamePage() {
   const router = useRouter();
+
   const [gameStatus, setGameStatus] = useState<GameStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -51,10 +55,15 @@ export default function AdminGamePage() {
   const [resultsRevealed, setResultsRevealed] = useState(false);
   const [ranking, setRanking] = useState<GameRankingEntry[]>([]);
   const [currentGameId, setCurrentGameId] = useState<string | null>(null);
-  const [presentationStartedAt, setPresentationStartedAt] = useState<string | null>(null);
+  const [presentationStartedAt, setPresentationStartedAt] =
+    useState<string | null>(null);
   const [presentationElapsedMs, setPresentationElapsedMs] = useState(0);
   const [presentationSyncedAt, setPresentationSyncedAt] = useState(Date.now());
   const [clockNow, setClockNow] = useState(Date.now());
+
+  const [playButtonEnabled, setPlayButtonEnabled] = useState(false);
+  const [playButtonLoading, setPlayButtonLoading] = useState(false);
+
   const statusRequestInFlight = useRef(false);
   const rankingLoadedForGameId = useRef<string | null>(null);
 
@@ -64,18 +73,30 @@ export default function AdminGamePage() {
     }
 
     statusRequestInFlight.current = true;
+
     try {
+      // Consultar independientemente la visibilidad del botón JUGAR.
+      try {
+        const playButtonStatus = await getPlayButtonStatus();
+        setPlayButtonEnabled(playButtonStatus.enabled);
+      } catch {
+        // Un error en esta consulta no debe interrumpir el estado del concurso.
+      }
+
       const status = await getGameStatus();
+
       setCurrentGameId(status.id);
       setGameStatus(status.status);
       setRemainingTimeMs(status.remainingTimeMs);
       setResultsRevealed(status.resultsRevealed);
+
       setPresentationStartedAt(
         getValidPresentationTimestamp(
           status.finishedAt,
           status.winnerPresentationStartedAt,
         ),
       );
+
       setPresentationElapsedMs(status.winnerPresentationElapsedMs);
       setPresentationSyncedAt(Date.now());
       setErrorMessage("");
@@ -88,11 +109,12 @@ export default function AdminGamePage() {
         const results = await getGameHistoryResults(status.id);
         setRanking(results.ranking ?? []);
         rankingLoadedForGameId.current = status.id;
-      } else {
-        if (status.status !== "FINISHED" || !status.resultsRevealed) {
-          setRanking([]);
-          rankingLoadedForGameId.current = null;
-        }
+      } else if (
+        status.status !== "FINISHED" ||
+        !status.resultsRevealed
+      ) {
+        setRanking([]);
+        rankingLoadedForGameId.current = null;
       }
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
@@ -127,21 +149,26 @@ export default function AdminGamePage() {
 
   useEffect(() => {
     void loadGameStatus();
+
     const intervalId = window.setInterval(() => {
-      if (!actionLoading) {
+      if (!actionLoading && !playButtonLoading) {
         void loadGameStatus();
       }
     }, 2000);
 
     return () => window.clearInterval(intervalId);
-  }, [router, gameStatus, actionLoading]);
+  }, [router, gameStatus, actionLoading, playButtonLoading]);
 
   useEffect(() => {
     if (gameStatus !== "RUNNING" && !presentationStartedAt) {
       return;
     }
 
-    const intervalId = window.setInterval(() => setClockNow(Date.now()), 1000);
+    const intervalId = window.setInterval(
+      () => setClockNow(Date.now()),
+      1000,
+    );
+
     return () => window.clearInterval(intervalId);
   }, [gameStatus, presentationStartedAt]);
 
@@ -158,22 +185,52 @@ export default function AdminGamePage() {
     return () => window.clearInterval(intervalId);
   }, [gameStatus]);
 
+  const handleTogglePlayButton = async () => {
+    if (!gameStatus || playButtonLoading) {
+      return;
+    }
+
+    setPlayButtonLoading(true);
+    setErrorMessage("");
+
+    try {
+      const updated = await setPlayButtonStatus(!playButtonEnabled);
+      setPlayButtonEnabled(updated.enabled);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.replace("/admin/login");
+        return;
+      }
+
+      setErrorMessage(
+        error instanceof ApiError
+          ? error.message
+          : "No se pudo actualizar la visibilidad del botón JUGAR.",
+      );
+    } finally {
+      setPlayButtonLoading(false);
+    }
+  };
+
   const handlePrimaryAction = async () => {
     setActionLoading(true);
 
     try {
       if (!gameStatus) {
         const createdGame = await createGame();
+
         setGameStatus(createdGame.status);
         setCurrentGameId(createdGame.id);
         setRemainingTimeMs(createdGame.remainingTimeMs);
         setResultsRevealed(createdGame.resultsRevealed);
+
         setPresentationStartedAt(
           getValidPresentationTimestamp(
             createdGame.finishedAt,
             createdGame.winnerPresentationStartedAt,
           ),
         );
+
         setRanking([]);
         rankingLoadedForGameId.current = null;
         return;
@@ -181,16 +238,19 @@ export default function AdminGamePage() {
 
       if (gameStatus === "READY") {
         const startedGame = await startGame();
+
         setCurrentGameId(startedGame.id);
         setGameStatus(startedGame.status);
         setRemainingTimeMs(startedGame.remainingTimeMs);
         setResultsRevealed(startedGame.resultsRevealed);
+
         setPresentationStartedAt(
           getValidPresentationTimestamp(
             startedGame.finishedAt,
             startedGame.winnerPresentationStartedAt,
           ),
         );
+
         return;
       }
 
@@ -204,33 +264,37 @@ export default function AdminGamePage() {
         }
 
         const finishedGame = await finishGame();
+
         setGameStatus(finishedGame.status);
         setRemainingTimeMs(finishedGame.remainingTimeMs);
         setResultsRevealed(finishedGame.resultsRevealed);
+
         setPresentationStartedAt(
           getValidPresentationTimestamp(
             finishedGame.finishedAt,
             finishedGame.winnerPresentationStartedAt,
           ),
         );
+
         return;
       }
 
-      if (gameStatus === "FINISHED") {
-        if (!resultsRevealed) {
-          const revealedGame = await revealGameResults();
-          setResultsRevealed(revealedGame.resultsRevealed);
-          setPresentationStartedAt(
-            getValidPresentationTimestamp(
-              revealedGame.finishedAt,
-              revealedGame.winnerPresentationStartedAt,
-            ),
-          );
-          const results = await getGameHistoryResults(revealedGame.id);
-          setRanking(results.ranking ?? []);
-          rankingLoadedForGameId.current = revealedGame.id;
-          return;
-        }
+      if (gameStatus === "FINISHED" && !resultsRevealed) {
+        const revealedGame = await revealGameResults();
+
+        setResultsRevealed(revealedGame.resultsRevealed);
+
+        setPresentationStartedAt(
+          getValidPresentationTimestamp(
+            revealedGame.finishedAt,
+            revealedGame.winnerPresentationStartedAt,
+          ),
+        );
+
+        const results = await getGameHistoryResults(revealedGame.id);
+
+        setRanking(results.ranking ?? []);
+        rankingLoadedForGameId.current = revealedGame.id;
       }
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
@@ -259,54 +323,63 @@ export default function AdminGamePage() {
             ? ""
             : "REVELAR RESULTADOS";
 
-    const presentationDurationMs = Math.min(ranking.length, 3) * 6000;
-    const elapsedPresentationMs = presentationStartedAt
-      ? presentationElapsedMs + Math.max(0, clockNow - presentationSyncedAt)
-      : 0;
-    const presentationInProgress = Boolean(
-      presentationStartedAt &&
+  const presentationDurationMs = Math.min(ranking.length, 3) * 6000;
+
+  const elapsedPresentationMs = presentationStartedAt
+    ? presentationElapsedMs +
+      Math.max(0, clockNow - presentationSyncedAt)
+    : 0;
+
+  const presentationInProgress = Boolean(
+    presentationStartedAt &&
       ranking.length > 0 &&
       elapsedPresentationMs < presentationDurationMs,
-    );
-    const presentationComplete = Boolean(
-      presentationStartedAt &&
+  );
+
+  const presentationComplete = Boolean(
+    presentationStartedAt &&
       ranking.length > 0 &&
       elapsedPresentationMs >= presentationDurationMs,
-    );
+  );
 
-    const handleCreateGame = async () => {
-      setActionLoading(true);
-      try {
-        const createdGame = await createGame();
-        setGameStatus(createdGame.status);
-        setCurrentGameId(createdGame.id);
-        setRemainingTimeMs(createdGame.remainingTimeMs);
-        setResultsRevealed(createdGame.resultsRevealed);
-        setPresentationStartedAt(
-          getValidPresentationTimestamp(
-            createdGame.finishedAt,
-            createdGame.winnerPresentationStartedAt,
-          ),
-        );
-        setPresentationElapsedMs(createdGame.winnerPresentationElapsedMs);
-        setPresentationSyncedAt(Date.now());
-        setRanking([]);
-        rankingLoadedForGameId.current = null;
-        setErrorMessage("");
-      } catch (error) {
-        if (error instanceof ApiError && error.status === 401) {
-          router.replace("/admin/login");
-          return;
-        }
-        setErrorMessage(
-          error instanceof ApiError
-            ? error.message
-            : "No se pudo preparar un nuevo concurso.",
-        );
-      } finally {
-        setActionLoading(false);
+  const handleCreateGame = async () => {
+    setActionLoading(true);
+
+    try {
+      const createdGame = await createGame();
+
+      setGameStatus(createdGame.status);
+      setCurrentGameId(createdGame.id);
+      setRemainingTimeMs(createdGame.remainingTimeMs);
+      setResultsRevealed(createdGame.resultsRevealed);
+
+      setPresentationStartedAt(
+        getValidPresentationTimestamp(
+          createdGame.finishedAt,
+          createdGame.winnerPresentationStartedAt,
+        ),
+      );
+
+      setPresentationElapsedMs(createdGame.winnerPresentationElapsedMs);
+      setPresentationSyncedAt(Date.now());
+      setRanking([]);
+      rankingLoadedForGameId.current = null;
+      setErrorMessage("");
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.replace("/admin/login");
+        return;
       }
-    };
+
+      setErrorMessage(
+        error instanceof ApiError
+          ? error.message
+          : "No se pudo preparar un nuevo concurso.",
+      );
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
   const handlePresentWinners = async () => {
     if (!currentGameId || ranking.length === 0) {
@@ -314,16 +387,20 @@ export default function AdminGamePage() {
     }
 
     setActionLoading(true);
+
     try {
       const updated = await startWinnerPresentation(currentGameId);
+
       setErrorMessage("");
       setCurrentGameId(updated.id);
+
       setPresentationStartedAt(
         getValidPresentationTimestamp(
           updated.finishedAt,
           updated.winnerPresentationStartedAt,
         ),
       );
+
       setPresentationElapsedMs(updated.winnerPresentationElapsedMs);
       setPresentationSyncedAt(Date.now());
     } catch (error) {
@@ -344,14 +421,52 @@ export default function AdminGamePage() {
           <button
             type="button"
             className={`${styles.secondaryButton} ${styles.projectionButton}`}
-            onClick={() => window.open("/concurso-cuenta-regresiva/proyeccion", "_blank", "noopener,noreferrer")}
+            onClick={() =>
+              window.open(
+                "/concurso-cuenta-regresiva/proyeccion",
+                "_blank",
+                "noopener,noreferrer",
+              )
+            }
           >
             <FiMonitor aria-hidden="true" />
             <span>ABRIR PROYECCIÓN</span>
           </button>
         </div>
+
         <p className={styles.kicker}>CUENTA REGRESIVA</p>
         <h1 className={styles.title}>Concurso</h1>
+
+        <section className={styles.stateBox}>
+          <span className={styles.stateLabel}>Acceso de participantes</span>
+
+          <strong className={styles.stateValue}>
+            Botón JUGAR: {playButtonEnabled ? "ACTIVADO" : "DESACTIVADO"}
+          </strong>
+
+          <button
+            type="button"
+            className={
+              playButtonEnabled
+                ? styles.secondaryButton
+                : styles.primaryButton
+            }
+            onClick={() => void handleTogglePlayButton()}
+            disabled={loading || !gameStatus || playButtonLoading}
+          >
+            {playButtonLoading
+              ? "Actualizando…"
+              : playButtonEnabled
+                ? "DESACTIVAR JUGAR"
+                : "ACTIVAR JUGAR"}
+          </button>
+
+          {!gameStatus && !loading && (
+            <p className={styles.status}>
+              Primero prepará el concurso para habilitar este control.
+            </p>
+          )}
+        </section>
 
         {loading && <p className={styles.status}>Cargando estado…</p>}
 
@@ -362,7 +477,10 @@ export default function AdminGamePage() {
         {!loading && !errorMessage && (
           <div className={styles.stateBox}>
             <span className={styles.stateLabel}>Estado actual</span>
-            <strong className={styles.stateValue}>{gameStatus ?? "SIN GAME"}</strong>
+            <strong className={styles.stateValue}>
+              {gameStatus ?? "SIN GAME"}
+            </strong>
+
             {gameStatus === "RUNNING" && (
               <div className={styles.timerRow}>
                 <span>Tiempo restante</span>
@@ -375,14 +493,22 @@ export default function AdminGamePage() {
         {!loading && gameStatus === "FINISHED" && resultsRevealed && (
           <section className={styles.resultsSection}>
             <h2 className={styles.resultsTitle}>Resultados revelados</h2>
+
             {ranking.length === 0 ? (
-              <p className={styles.status}>No hubo participantes en este concurso</p>
+              <p className={styles.status}>
+                No hubo participantes en este concurso
+              </p>
             ) : (
               <ol className={styles.resultsList}>
                 {ranking.map((entry) => (
                   <li key={`${entry.position}-${entry.publicName}`}>
-                    <span>{entry.position}. {entry.publicName}</span>
-                    <strong>{entry.correctAnswers} aciertos · {formatRemainingTime(entry.usedTime)}</strong>
+                    <span>
+                      {entry.position}. {entry.publicName}
+                    </span>
+                    <strong>
+                      {entry.correctAnswers} aciertos ·{" "}
+                      {formatRemainingTime(entry.usedTime)}
+                    </strong>
                   </li>
                 ))}
               </ol>
@@ -401,25 +527,48 @@ export default function AdminGamePage() {
           </button>
         )}
 
-        {!loading && gameStatus === "FINISHED" && resultsRevealed && !presentationStartedAt && ranking.length > 0 && (
-          <button
-            type="button"
-            className={styles.secondaryButton}
-            onClick={() => void handlePresentWinners()}
-            disabled={actionLoading}
-          >
-            PRESENTAR GANADORES
-          </button>
-        )}
-        {!loading && gameStatus === "FINISHED" && resultsRevealed && presentationInProgress && (
-          <p className={styles.presentationStatus} role="status">Presentación en curso</p>
-        )}
-        {!loading && gameStatus === "FINISHED" && resultsRevealed && presentationComplete && (
-          <p className={styles.presentationStatus} role="status">PRESENTACIÓN FINALIZADA</p>
-        )}
-        {!loading && gameStatus === "FINISHED" && resultsRevealed && ranking.length === 0 && (
-          <p className={styles.status}>No hubo participantes en este concurso</p>
-        )}
+        {!loading &&
+          gameStatus === "FINISHED" &&
+          resultsRevealed &&
+          !presentationStartedAt &&
+          ranking.length > 0 && (
+            <button
+              type="button"
+              className={styles.secondaryButton}
+              onClick={() => void handlePresentWinners()}
+              disabled={actionLoading}
+            >
+              PRESENTAR GANADORES
+            </button>
+          )}
+
+        {!loading &&
+          gameStatus === "FINISHED" &&
+          resultsRevealed &&
+          presentationInProgress && (
+            <p className={styles.presentationStatus} role="status">
+              Presentación en curso
+            </p>
+          )}
+
+        {!loading &&
+          gameStatus === "FINISHED" &&
+          resultsRevealed &&
+          presentationComplete && (
+            <p className={styles.presentationStatus} role="status">
+              PRESENTACIÓN FINALIZADA
+            </p>
+          )}
+
+        {!loading &&
+          gameStatus === "FINISHED" &&
+          resultsRevealed &&
+          ranking.length === 0 && (
+            <p className={styles.status}>
+              No hubo participantes en este concurso
+            </p>
+          )}
+
         {!loading && gameStatus === "FINISHED" && resultsRevealed && (
           <button
             type="button"

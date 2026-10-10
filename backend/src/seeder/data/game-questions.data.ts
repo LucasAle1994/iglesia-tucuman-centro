@@ -308,4 +308,84 @@ export const gameQuestionsSeed: GameQuestionSeedData[] = [
     correctOption: QuestionOption.D,
     order: 24,
   },
+  
+  // CAPÍTULO 1 — UNA MANCHA EN EL UNIVERSO
+  {
+    question:
+      'Según el ejemplo de Adán y Eva, ¿cuál era el verdadero problema detrás de comer el fruto prohibido?',
+    optionA: 'El fruto tenía propiedades peligrosas.',
+    optionB: 'Adán y Eva no conocían las consecuencias de sus actos.',
+    optionC:
+      'Estaba en juego la confianza en Dios, la adoración y la obediencia a su palabra.',
+    optionD: 'El jardín ya no tenía alimentos suficientes.',
+    correctOption: QuestionOption.C,
+    order: 25,
+  },
+
+  // CAPÍTULO 2 — LA HORA DEL JUICIO
+  {
+    question:
+      '¿Con qué celebración del antiguo pueblo de Israel relaciona el autor la escena del juicio celestial?',
+    optionA: 'La fiesta de los Tabernáculos.',
+    optionB: 'La celebración de la Pascua.',
+    optionC: 'La fiesta de Pentecostés.',
+    optionD: 'El Día de la Expiación.',
+    correctOption: QuestionOption.D,
+    order: 26,
+  },
+
+  // CAPÍTULO 3 — LOS CUATRO JINETES
+  {
+    question:
+      'En la interpretación del autor, ¿qué representa el caballo blanco del primer sello?',
+    optionA: 'La expansión del Imperio Romano.',
+    optionB:
+      'La pureza y el triunfo del evangelio en la primera etapa de la historia cristiana.',
+    optionC: 'La destrucción final de los enemigos de Dios.',
+    optionD: 'El comienzo de las siete plagas.',
+    correctOption: QuestionOption.B,
+    order: 27,
+  },
+
+  // CAPÍTULO 4 — ¿POR QUÉ SUFRIMOS?
+  {
+    question:
+      '¿Qué representan los mártires que aparecen al abrirse el quinto sello?',
+    optionA: 'Personas que buscaban obtener poder político.',
+    optionB: 'Personas que rechazaban toda forma de justicia.',
+    optionC:
+      'Personas que habían muerto por la Palabra de Dios y su testimonio, y que anhelaban el fin del pecado.',
+    optionD: 'Personas que nunca habían conocido el mensaje de Jesús.',
+    correctOption: QuestionOption.C,
+    order: 28,
+  },
+
+  // CAPÍTULO 5 — LA MUJER PERSEGUIDA
+  {
+    question:
+      'Según el capítulo, ¿qué período histórico de persecución religiosa se extendió desde 538 hasta 1798?',
+    optionA:
+      'Un período de persecución contra los primeros cristianos en Jerusalén.',
+    optionB:
+      'El período de 1.260 años de persecución religiosa descrito por el autor.',
+    optionC:
+      'El período de cautiverio del pueblo de Israel en Egipto.',
+    optionD: 'Los mil años en que Satanás estará encadenado.',
+    correctOption: QuestionOption.B,
+    order: 29,
+  },
+
+  // CAPÍTULO 6 — BESTIAS INSACIABLES
+  {
+    question:
+      '¿Qué consecuencia económica atribuye el libro a la imposición de la marca de la bestia?',
+    optionA: 'Todos deberán entregar sus propiedades a la iglesia.',
+    optionB: 'Se prohibirá utilizar monedas y billetes.',
+    optionC: 'Los comerciantes tendrán que abandonar sus países.',
+    optionD:
+      'No se podrá comprar ni vender sin tener la marca, el nombre o el número de la bestia.',
+    correctOption: QuestionOption.D,
+    order: 30,
+  },
 ];
+

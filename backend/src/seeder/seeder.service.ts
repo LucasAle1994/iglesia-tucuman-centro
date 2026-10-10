@@ -7,7 +7,7 @@ import { GameQuestionRepository } from '../game/game-question.repository';
 import { GameService } from '../game/game.service';
 import { gameQuestionsSeed } from './data/game-questions.data';
 
-const EXPECTED_GAME_QUESTIONS_COUNT = 24;
+const EXPECTED_GAME_QUESTIONS_COUNT = 30;
 
 @Injectable()
 export class SeederService implements OnModuleInit {
