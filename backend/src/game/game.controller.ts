@@ -30,10 +30,14 @@ import { GameService } from './game.service';
 import { GameQuestionResponseDto } from './dto/game-question-response.dto';
 import { AnswerGameQuestionDto } from './dto/answer-game-question.dto';
 import { AnswerGameQuestionResponseDto } from './dto/answer-game-question-response.dto';
+import { DisqualifyParticipationResponseDto } from './dto/disqualify-participation-response.dto';
+import { GameResultsResponseDto } from './dto/game-results-response.dto';
+import { GameHistoryEntryDto } from './dto/game-history-entry.dto';
+import { GameHistoryResultsResponseDto } from './dto/game-history-results-response.dto';
+import { ParticipationSessionResponseDto } from './dto/participation-session-response.dto';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
-// Los endpoints de preguntas, respuestas, participantes y ranking se implementarán en próximos sprints.
 @ApiTags('Game')
 @Controller('game')
 export class GameController {
@@ -118,6 +122,90 @@ async answerQuestion(
   })
   async getStatus(): Promise<GameStatusResponseDto> {
     return this.gameService.getStatus();
+  }
+
+  @Get('results')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Consultar resultados públicos del concurso actual',
+    description:
+      'Devuelve únicamente el estado de revelación hasta que administración publique el ranking.',
+  })
+  @ApiOkResponse({
+    description: 'Estado de revelación y, si corresponde, ranking público.',
+    type: GameResultsResponseDto,
+  })
+  @ApiNotFoundResponse({ description: 'No existe ningún concurso registrado.' })
+  async getResults(): Promise<GameResultsResponseDto> {
+    return this.gameService.getResults();
+  }
+
+  @Get('history')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Consultar el historial de concursos' })
+  @ApiOkResponse({ type: GameHistoryEntryDto, isArray: true })
+  @ApiUnauthorizedResponse({
+    description: 'El token de autenticación no es válido o no fue proporcionado.',
+  })
+  async getHistory(): Promise<GameHistoryEntryDto[]> {
+    return this.gameService.getHistory();
+  }
+
+  @Get('history/:gameId/results')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Consultar el ranking completo de un concurso finalizado' })
+  @ApiParam({ name: 'gameId', description: 'Identificador del concurso.', format: 'uuid' })
+  @ApiOkResponse({ type: GameHistoryResultsResponseDto })
+  @ApiNotFoundResponse({ description: 'El concurso indicado no existe.' })
+  @ApiUnauthorizedResponse({
+    description: 'El token de autenticación no es válido o no fue proporcionado.',
+  })
+  async getHistoryResults(
+    @Param('gameId') gameId: string,
+  ): Promise<GameHistoryResultsResponseDto> {
+    return this.gameService.getHistoryResults(gameId);
+  }
+
+  @Post(':gameId/present-winners')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Iniciar la presentación de ganadores' })
+  @ApiParam({ name: 'gameId', description: 'Identificador del concurso.', format: 'uuid' })
+  @ApiOkResponse({ type: GameStatusResponseDto })
+  @ApiConflictResponse({
+    description: 'El concurso debe estar finalizado y sus resultados revelados.',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'El token de autenticación no es válido o no fue proporcionado.',
+  })
+  async presentWinners(
+    @Param('gameId') gameId: string,
+  ): Promise<GameStatusResponseDto> {
+    return this.gameService.startWinnerPresentation(gameId);
+  }
+
+  @Post('reveal-results')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Revelar los resultados del concurso finalizado' })
+  @ApiOkResponse({
+    description: 'Resultados revelados correctamente.',
+    type: GameStatusResponseDto,
+  })
+  @ApiConflictResponse({
+    description: 'Los resultados solo pueden revelarse cuando el concurso finalizó.',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'El token de autenticación no es válido o no fue proporcionado.',
+  })
+  async revealResults(): Promise<GameStatusResponseDto> {
+    return this.gameService.revealResults();
   }
 
   @Post('start')
@@ -228,6 +316,28 @@ async answerQuestion(
     return this.gameService.startParticipation(participationId);
   }
 
+  @Get('participations/:participationId/session')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Recuperar el estado de una participación',
+    description:
+      'Devuelve únicamente los identificadores y estados necesarios para restaurar la sesión del participante.',
+  })
+  @ApiParam({
+    name: 'participationId',
+    description: 'Identificador de la participación.',
+    format: 'uuid',
+  })
+  @ApiOkResponse({ type: ParticipationSessionResponseDto })
+  @ApiNotFoundResponse({
+    description: 'La participación o el concurso asociado no existe.',
+  })
+  async getParticipationSession(
+    @Param('participationId') participationId: string,
+  ): Promise<ParticipationSessionResponseDto> {
+    return this.gameService.getParticipationSession(participationId);
+  }
+
   @Get('participations/:participationId/question')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
@@ -255,5 +365,30 @@ async answerQuestion(
     @Param('participationId') participationId: string,
   ): Promise<GameQuestionResponseDto> {
     return this.gameService.getCurrentQuestion(participationId);
+  }
+
+  @Post('participations/:participationId/disqualify')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Descalificar una participación',
+    description:
+      'Marca la participación como descalificada y finaliza el concurso si no quedan participantes activos.',
+  })
+  @ApiParam({
+    name: 'participationId',
+    description: 'Identificador de la participación.',
+    format: 'uuid',
+  })
+  @ApiOkResponse({
+    description: 'La participación fue descalificada correctamente.',
+    type: DisqualifyParticipationResponseDto,
+  })
+  @ApiNotFoundResponse({
+    description: 'La participación indicada no existe.',
+  })
+  async disqualifyParticipation(
+    @Param('participationId') participationId: string,
+  ): Promise<DisqualifyParticipationResponseDto> {
+    return this.gameService.disqualifyParticipation(participationId);
   }
 }

@@ -1,5 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+import { GameQuestionResponseDto } from './game-question-response.dto';
+
 export class AnswerGameQuestionResponseDto {
   @ApiProperty({
     description: 'Identificador de la participación.',
@@ -50,4 +52,11 @@ export class AnswerGameQuestionResponseDto {
     example: false,
   })
   finished!: boolean;
+
+  @ApiProperty({
+    description: 'Siguiente pregunta disponible, o null si la participación terminó.',
+    type: () => GameQuestionResponseDto,
+    nullable: true,
+  })
+  nextQuestion!: GameQuestionResponseDto | null;
 }

@@ -1,0 +1,194 @@
+.page {
+  min-height: 100vh;
+  padding: 1.5rem;
+  color: #1d2733;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0 auto 1.5rem;
+  max-width: 1200px;
+}
+
+.kicker {
+  margin: 0 0 0.45rem;
+  color: #a96b17;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.backButton {
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(27, 32, 39, 0.16);
+  border-radius: 8px;
+  background: #fff;
+  color: #1d2733;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gameList {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.gameRow {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid rgba(27, 32, 39, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #1d2733;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gameRowActive {
+  border-color: rgba(169, 107, 23, 0.65);
+  background: #fff;
+}
+
+.gameDate {
+  font-weight: 700;
+}
+
+.gameStatus {
+  color: #4a5563;
+  font-size: 0.9rem;
+}
+
+.revealState {
+  color: #7a571f;
+  font-size: 0.82rem;
+}
+
+.rankingPanel {
+  min-width: 0;
+  padding: 1rem;
+  border-top: 2px solid rgba(169, 107, 23, 0.55);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.rankingHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rankingHeader .kicker {
+  margin-bottom: 0.35rem;
+}
+
+.rankingTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.revealBadge {
+  flex: none;
+  color: #5a6472;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.rankingList {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankingRow {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) minmax(7rem, auto) 5rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.75rem;
+  background: #f6f1ea;
+}
+
+.position {
+  color: #8b5b26;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.correct,
+.time {
+  color: #4a5563;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.status,
+.error {
+  margin: 0.75rem 0;
+  color: #4a5563;
+}
+
+.error {
+  color: #b3261e;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rankingRow {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+  }
+
+  .correct {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .time {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
