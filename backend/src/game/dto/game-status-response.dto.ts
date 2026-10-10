@@ -30,4 +30,30 @@ export class GameStatusResponseDto {
     nullable: true,
   })
   finishedAt!: Date | null;
+
+  @ApiProperty({
+    description:
+      'Tiempo restante del concurso calculado por el servidor, en milisegundos.',
+    example: 582000,
+  })
+  remainingTimeMs!: number;
+
+  @ApiProperty({
+    description: 'Indica si el administrador reveló los resultados.',
+    example: false,
+  })
+  resultsRevealed!: boolean;
+
+  @ApiProperty({
+    description: 'Inicio persistido de la presentación de ganadores, si fue iniciada.',
+    example: '2026-10-09T22:30:00.000Z',
+    nullable: true,
+  })
+  winnerPresentationStartedAt!: Date | null;
+
+  @ApiProperty({
+    description: 'Tiempo transcurrido de la presentación, calculado por el servidor, en milisegundos.',
+    example: 7200,
+  })
+  winnerPresentationElapsedMs!: number;
 }

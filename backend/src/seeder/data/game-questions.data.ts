@@ -1,3 +1,4 @@
+
 import { QuestionOption } from '../../game/entities/enums/question-option.enum';
 
 export interface GameQuestionSeedData {
@@ -11,240 +12,300 @@ export interface GameQuestionSeedData {
 }
 
 export const gameQuestionsSeed: GameQuestionSeedData[] = [
+  // CAPÍTULO 1 — UNA MANCHA EN EL UNIVERSO
   {
-    question: 'Según el capítulo 1, ¿qué deseaba Lucifer?',
-    optionA: 'Ser el ángel encargado de proteger a la humanidad',
-    optionB: 'Ser adorado y ser semejante al Altísimo',
-    optionC: 'Destruir solamente el planeta Tierra',
-    optionD: 'Convertirse en el mensajero principal de Dios',
-    correctOption: QuestionOption.B,
+    question:
+      '¿Qué hecho ocurrido en 1995 utiliza el autor al comienzo del libro para introducir el problema del mal?',
+    optionA: 'Un atentado ocurrido en Nueva York',
+    optionB: 'El asesinato de una familia durante una celebración',
+    optionC:
+      'El ataque de Sarah Edmondson contra una cajera en una gasolinera de Luisiana',
+    optionD: 'La desaparición de un grupo de jóvenes',
+    correctOption: QuestionOption.C,
     order: 1,
   },
   {
     question:
-      '¿Por qué, según el libro, Dios no destruyó inmediatamente a Lucifer cuando se rebeló?',
-    optionA: 'Porque Lucifer todavía tenía poder sobre el Cielo',
-    optionB: 'Porque Dios quería darle un nuevo planeta',
-    optionC: 'Porque esperaba que Lucifer se arrepintiera',
+      '¿Qué pregunta plantea el autor a partir del caso de Sarah Edmondson?',
+    optionA: '¿Por qué algunas personas tienen más oportunidades que otras?',
+    optionB: '¿Por qué las películas pueden influir en los jóvenes?',
+    optionC: '¿Por qué existen las enfermedades mentales?',
     optionD:
-      'Para que el universo pudiera comprender plenamente que Lucifer estaba equivocado y que el gobierno de Dios era justo',
+      '¿Quién fue realmente culpable: las drogas, la película, los jóvenes o el diablo?',
     correctOption: QuestionOption.D,
     order: 2,
   },
+
+  // CAPÍTULO 2 — LA HORA DEL JUICIO
   {
     question:
-      '¿En qué año, según la interpretación profética presentada en el libro, comenzó el juicio celestial?',
-    optionA: '538',
-    optionB: '1798',
-    optionC: '1844',
-    optionD: '1914',
+      '¿Qué caso judicial utiliza el autor para introducir el tema del juicio universal?',
+    optionA: 'El juicio de un líder religioso acusado de corrupción',
+    optionB: 'Un juicio ocurrido en Jerusalén durante la época de Jesús',
+    optionC:
+      'El juicio de O. J. Simpson por el asesinato de su esposa y un amigo de ella',
+    optionD: 'El juicio de un presidente de Estados Unidos',
     correctOption: QuestionOption.C,
     order: 3,
   },
   {
     question:
-      '¿Qué acontecimiento del antiguo Israel utiliza el libro como representación del juicio celestial?',
-    optionA: 'La Pascua',
-    optionB: 'La Fiesta de los Tabernáculos',
-    optionC: 'El Pentecostés',
-    optionD: 'El Día de la Expiación (Yom Kipur)',
-    correctOption: QuestionOption.D,
+      'Según la explicación del libro, ¿qué diferencia existe entre el juicio y las plagas finales?',
+    optionA: 'El juicio ocurre en la Tierra y las plagas en el cielo.',
+    optionB:
+      'El juicio solamente afecta a los muertos y las plagas a los vivos.',
+    optionC:
+      'El juicio es el proceso en el que se analiza el caso; las plagas forman parte de la sentencia o consecuencia del juicio.',
+    optionD:
+      'Las plagas ocurren antes del juicio para determinar quién será juzgado.',
+    correctOption: QuestionOption.C,
     order: 4,
   },
+
+  // CAPÍTULO 3 — LOS CUATRO JINETES
   {
     question:
-      '¿Qué representa el caballo blanco según la interpretación presentada en el capítulo 3?',
+      'Antes de explicar a los cuatro jinetes, ¿qué escena de Apocalipsis presenta Juan?',
     optionA: 'La destrucción de Jerusalén',
-    optionB:
-      'La pureza y el poder triunfante del evangelio en la iglesia primitiva',
-    optionC: 'La persecución de la Edad Media',
-    optionD: 'El juicio final',
-    correctOption: QuestionOption.B,
+    optionB: 'La caída de Babilonia',
+    optionC:
+      'Un libro sellado con siete sellos que nadie parecía digno de abrir',
+    optionD: 'La aparición de las siete plagas',
+    correctOption: QuestionOption.C,
     order: 5,
   },
   {
-    question: '¿Qué representa el caballo amarillo?',
-    optionA: 'El comienzo de la iglesia cristiana',
-    optionB: 'La expansión del evangelio',
-    optionC: 'El período de mayor degradación de la iglesia',
-    optionD: 'El regreso de Jesús',
+    question:
+      '¿Qué significa, según el autor, que el caballo negro no pudiera dañar el vino ni el aceite?',
+    optionA: 'Que durante ese período hubo abundancia de alimentos.',
+    optionB: 'Que la iglesia mantuvo intacto su poder político.',
+    optionC:
+      'Que, aunque el pueblo sufría hambre espiritual, todavía existía la acción del Espíritu Santo y un remanente fiel.',
+    optionD:
+      'Que el cristianismo se convirtió en la religión oficial del Imperio Romano.',
     correctOption: QuestionOption.C,
     order: 6,
   },
+
+  // CAPÍTULO 4 — ¿POR QUÉ SUFRIMOS?
   {
     question:
-      'Según el capítulo 4, ¿quién es presentado como el originador del sufrimiento y el mal?',
-    optionA: 'Dios',
-    optionB: 'La humanidad únicamente',
-    optionC: 'Los ángeles',
-    optionD: 'El enemigo de Dios, Satanás',
-    correctOption: QuestionOption.D,
+      '¿Qué tragedia ocurre al comienzo del capítulo 4 durante una reunión familiar de Nochebuena?',
+    optionA: 'Un incendio destruye la casa familiar.',
+    optionB: 'Un niño desaparece durante la celebración.',
+    optionC:
+      'Felipe recibe accidentalmente un disparo mientras jugaba con su primo Luis.',
+    optionD: 'El padre de la familia muere de una enfermedad repentina.',
+    correctOption: QuestionOption.C,
     order: 7,
   },
   {
     question:
-      '¿Con qué compara el autor al sufrimiento que atraviesan quienes confían en Dios?',
-    optionA: 'Con agua que apaga el fuego',
-    optionB: 'Con el oro que entra al fuego y sale purificado',
-    optionC: 'Con una semilla que permanece enterrada',
-    optionD: 'Con una piedra que se convierte en polvo',
-    correctOption: QuestionOption.B,
+      '¿Con qué compara el autor a las personas que atraviesan el sufrimiento confiando en Dios?',
+    optionA: 'Con semillas que esperan la primavera.',
+    optionB: 'Con árboles que sobreviven a una tormenta.',
+    optionC: 'Con oro que pasa por el fuego y sale purificado.',
+    optionD: 'Con piedras que son transformadas por el agua.',
+    correctOption: QuestionOption.C,
     order: 8,
   },
+
+  // CAPÍTULO 5 — LA MUJER PERSEGUIDA
   {
     question:
-      '¿Qué simboliza la mujer pura vestida del sol en Apocalipsis 12, según el libro?',
-    optionA: 'A Eva',
-    optionB: 'A María únicamente',
-    optionC: 'A la iglesia de Dios',
-    optionD: 'A una nación determinada',
-    correctOption: QuestionOption.C,
+      '¿Qué situación impactante relata el autor al comienzo del capítulo 5?',
+    optionA: 'Un incendio provocado durante una reunión religiosa.',
+    optionB:
+      'Una mujer poseída que intenta atacar al autor durante una campaña evangelística.',
+    optionC: 'Un grupo de cristianos perseguidos por un ejército.',
+    optionD:
+      'Un joven que abandona su religión después de una persecución.',
+    correctOption: QuestionOption.B,
     order: 9,
   },
   {
     question:
-      '¿Cuánto tiempo duró, según la interpretación profética del capítulo, el período de persecución de la iglesia?',
-    optionA: '490 años',
-    optionB: '1.000 años',
-    optionC: '1.260 años',
-    optionD: '2.300 años',
+      'Según el capítulo 5, ¿qué dos características identifican al remanente fiel de Dios?',
+    optionA: 'Riqueza y conocimiento bíblico.',
+    optionB: 'Poder político y autoridad religiosa.',
+    optionC:
+      'Guardar los mandamientos de Dios y tener el testimonio o la fe de Jesús.',
+    optionD:
+      'Pertenecer a una determinada nación y guardar las tradiciones.',
     correctOption: QuestionOption.C,
     order: 10,
   },
+
+  // CAPÍTULO 6 — BESTIAS INSACIABLES
   {
-    question: '¿De dónde surge la primera bestia descrita en Apocalipsis 13?',
-    optionA: 'Del cielo',
-    optionB: 'Del desierto',
-    optionC: 'De la tierra',
-    optionD: 'Del mar',
-    correctOption: QuestionOption.D,
+    question:
+      '¿Qué característica utiliza el autor para destacar la contradicción representada por la segunda bestia?',
+    optionA: 'Parece débil, pero posee una gran fuerza física.',
+    optionB: 'Parece antigua, pero representa el futuro.',
+    optionC: 'Tiene apariencia de cordero, pero habla como dragón.',
+    optionD: 'Tiene apariencia de dragón, pero actúa como cordero.',
+    correctOption: QuestionOption.C,
     order: 11,
   },
   {
-    question: '¿Cuál es el número de la bestia mencionado en Apocalipsis 13?',
-    optionA: '144',
-    optionB: '616',
-    optionC: '666',
-    optionD: '1.260',
+    question:
+      '¿Qué pide el autor al lector antes de identificar a la segunda bestia?',
+    optionA:
+      'Que acepte la interpretación tradicional sin cuestionarla.',
+    optionB: 'Que consulte únicamente a líderes religiosos.',
+    optionC:
+      'Que deje de lado los prejuicios, analice las Escrituras y utilice también el razonamiento.',
+    optionD:
+      'Que memorice las profecías antes de continuar leyendo.',
     correctOption: QuestionOption.C,
     order: 12,
   },
+
+  // CAPÍTULO 7 — EL SELLO Y LA MARCA
   {
     question:
-      '¿Qué día presenta el libro como señal o sello de la autoridad divina?',
-    optionA: 'Domingo',
-    optionB: 'Lunes',
-    optionC: 'Viernes',
-    optionD: 'Sábado',
-    correctOption: QuestionOption.D,
+      '¿Qué comparación utiliza el autor para explicar la diferencia entre el sello de Dios y la marca de la bestia?',
+    optionA: 'La diferencia entre el día y la noche.',
+    optionB: 'La diferencia entre el oro y la plata.',
+    optionC:
+      'El sello de Dios es presentado como el original y la marca de la bestia como una falsificación.',
+    optionD: 'El sello representa el pasado y la marca representa el futuro.',
+    correctOption: QuestionOption.C,
     order: 13,
   },
   {
     question:
-      'Según la interpretación presentada en el capítulo 7, ¿qué representa la marca de la bestia en contraste con el sello de Dios?',
-    optionA: 'La pertenencia a una nación',
-    optionB: 'Una señal relacionada únicamente con la economía',
-    optionC: 'Una falsificación de la autoridad de Dios',
-    optionD: 'El bautismo cristiano',
-    correctOption: QuestionOption.C,
+      '¿Qué pregunta fundamental plantea el autor al hablar del sello y la marca?',
+    optionA: '¿Cuándo comenzaron las persecuciones religiosas?',
+    optionB: '¿Quién escribió el libro de Apocalipsis?',
+    optionC: '¿Cuándo aparecerán las siete plagas?',
+    optionD: '¿Quién tiene la última palabra y a quién se debe obedecer?',
+    correctOption: QuestionOption.D,
     order: 14,
   },
+
+  // CAPÍTULO 8 — LAS SIETE PLAGAS
   {
     question:
-      '¿Qué ocurre durante la primera de las siete últimas plagas descritas en el libro?',
-    optionA: 'El mar se convierte en sangre',
-    optionB: 'El sol deja de brillar',
+      '¿Qué comparación con la historia de Israel utiliza el autor para explicar la protección durante las plagas?',
+    optionA: 'La protección de Daniel en el foso de los leones.',
+    optionB: 'La protección de Noé durante el diluvio.',
     optionC:
-      'Aparece una úlcera maligna y pestilente sobre quienes tienen la marca de la bestia y adoran su imagen',
-    optionD: 'Cae una granizada sobre toda la Tierra',
+      'La sangre del cordero colocada en las puertas durante la Pascua.',
+    optionD: 'La serpiente de bronce levantada por Moisés.',
     correctOption: QuestionOption.C,
     order: 15,
   },
   {
-    question: '¿Qué ocurre durante la séptima plaga?',
-    optionA: 'El mar se seca completamente',
-    optionB: 'Hay un gran terremoto y cae una enorme granizada',
-    optionC: 'El sol se oscurece durante siete días',
-    optionD: 'Los ríos se convierten en aceite',
-    correctOption: QuestionOption.B,
+    question:
+      'Según el razonamiento desarrollado en el capítulo 8, ¿qué afirma el autor sobre las personas que solamente conocen la doctrina pero no tienen una experiencia personal con Cristo?',
+    optionA: 'Que el conocimiento doctrinal garantiza su salvación.',
+    optionB:
+      'Que solamente necesitan participar regularmente de los rituales.',
+    optionC:
+      'Que conocer la doctrina y creer no es suficiente; es necesaria una experiencia personal de arrepentimiento, contrición y perdón.',
+    optionD:
+      'Que deben abandonar toda forma de religión organizada.',
+    correctOption: QuestionOption.C,
     order: 16,
   },
+
+  // CAPÍTULO 9 — LA BATALLA DE ARMAGEDÓN
   {
-    question: 'Según el libro, ¿qué naturaleza tendrá la batalla de Armagedón?',
-    optionA: 'Una guerra política entre Oriente y Occidente',
-    optionB: 'Una guerra exclusivamente económica',
-    optionC: 'Una batalla literal con armas modernas',
-    optionD: 'Una guerra espiritual entre el bien y el mal',
-    correctOption: QuestionOption.D,
+    question:
+      '¿Qué historia utiliza el autor para mostrar que la batalla espiritual también puede manifestarse en la vida personal?',
+    optionA: 'La historia de un soldado que vuelve de una guerra.',
+    optionB: 'La historia de una familia que pierde su casa.',
+    optionC: 'La historia de un joven atrapado en una lucha contra la adicción.',
+    optionD: 'La historia de un pastor perseguido por sus creencias.',
+    correctOption: QuestionOption.C,
     order: 17,
   },
   {
     question:
-      '¿Qué utilizan los tres espíritus inmundos semejantes a ranas para reunir a los reyes del mundo?',
-    optionA: 'Una alianza militar',
-    optionB: 'Un mensaje de paz',
-    optionC: 'Señales y prodigios',
-    optionD: 'Una orden escrita de los gobiernos',
+      '¿Por qué el autor sostiene que Armagedón no debe entenderse simplemente como una guerra literal entre países?',
+    optionA: 'Porque Armagedón nunca aparece mencionado en Apocalipsis.',
+    optionB: 'Porque solamente ocurrirá después del milenio.',
+    optionC:
+      'Porque lo relaciona con el gran conflicto que comenzó en el cielo y lo interpreta como una guerra espiritual con consecuencias eternas.',
+    optionD:
+      'Porque la Biblia afirma que todas las guerras serán eliminadas antes del Armagedón.',
     correctOption: QuestionOption.C,
     order: 18,
   },
+
+  // CAPÍTULO 10 — SUBLIME ESPERANZA
   {
-    question: '¿Qué ocurrió el 13 de noviembre de 1833 según el capítulo?',
-    optionA: 'Ocurrió un gran terremoto en Europa',
-    optionB: 'Comenzó el juicio celestial',
+    question:
+      '¿Cómo comienza el escenario imaginario que presenta el autor al inicio del capítulo 10?',
+    optionA: 'Con una celebración en el cielo.',
+    optionB: 'Con un mundo completamente pacífico.',
     optionC:
-      'Se produjo una extraordinaria lluvia de estrellas en la costa este de Estados Unidos',
-    optionD: 'Fue destruida Jerusalén',
+      'Con la hora más oscura de la humanidad, marcada por violencia, criminalidad y persecución religiosa.',
+    optionD: 'Con una gran celebración mundial por la paz.',
     correctOption: QuestionOption.C,
     order: 19,
   },
   {
-    question: '¿Cómo describe el libro la segunda venida de Jesús?',
-    optionA: 'Como un acontecimiento secreto que pocos podrán ver',
-    optionB: 'Como una aparición espiritual solamente',
-    optionC: 'Como un acontecimiento que ocurrirá únicamente en Jerusalén',
-    optionD: 'Como un acontecimiento visible y global que todo ojo verá',
-    correctOption: QuestionOption.D,
+    question:
+      '¿Qué contraste plantea el autor entre la primera y la segunda venida de Jesús?',
+    optionA:
+      'En la primera vino como rey y en la segunda como hombre común.',
+    optionB:
+      'En la primera caminó por Jerusalén como una persona común; en la segunda regresará como Rey de reyes y Señor de señores.',
+    optionC: 'En ambas venidas Jesús aparecerá de la misma manera.',
+    optionD:
+      'En la primera venida Jesús fue visible para todo el mundo y en la segunda será invisible.',
+    correctOption: QuestionOption.B,
     order: 20,
   },
+
+  // CAPÍTULO 11 — EL MILENIO Y LA VIDA ETERNA
   {
     question:
-      '¿Cuánto tiempo permanecerán Jesús y los redimidos en el Cielo durante el milenio?',
-    optionA: '100 años',
-    optionB: '500 años',
-    optionC: '1.000 años',
-    optionD: '2.300 años',
+      '¿Cómo explica el autor que Satanás estará "encadenado" durante el milenio?',
+    optionA: 'Será encerrado físicamente en una prisión celestial.',
+    optionB: 'Será llevado a otro planeta.',
+    optionC:
+      'Estará limitado por las circunstancias porque no habrá nadie en la Tierra a quien pueda tentar.',
+    optionD: 'Perderá completamente su existencia durante mil años.',
     correctOption: QuestionOption.C,
     order: 21,
   },
   {
     question:
-      '¿Por qué, según el libro, Satanás queda "encadenado" durante el milenio?',
-    optionA: 'Porque es encerrado literalmente en una prisión celestial',
-    optionB: 'Porque pierde todos sus poderes sobrenaturales',
-    optionC: 'Porque es destruido al comienzo del milenio',
-    optionD: 'Porque la Tierra queda desolada y no tiene a quién tentar',
-    correctOption: QuestionOption.D,
+      '¿Qué acontecimiento marca el final del milenio según el relato presentado?',
+    optionA: 'La destrucción del cielo.',
+    optionB: 'El regreso de Jesús a Belén.',
+    optionC:
+      'La resurrección de los impíos, el intento de atacar la Nueva Jerusalén y la destrucción definitiva del mal.',
+    optionD: 'La desaparición de todos los seres humanos.',
+    correctOption: QuestionOption.C,
     order: 22,
   },
+
+  // CAPÍTULO 12 — EL LLAMADO FINAL
   {
     question:
-      '¿Qué respondió Jesús cuando Tomás preguntó cuál era el camino?',
-    optionA: '"Yo soy la puerta y el pastor"',
-    optionB: '"Yo soy la luz del mundo"',
-    optionC: '"Yo soy el camino, la verdad y la vida"',
-    optionD: '"Yo soy la resurrección y la vida"',
+      '¿Qué tres grupos de personas identifica el autor antes de explicar la decisión final?',
+    optionA: 'Los ricos, los pobres y los gobernantes.',
+    optionB: 'Los creyentes, los ateos y los agnósticos.',
+    optionC:
+      'Los seguidores del Cordero, los seguidores del enemigo del Cordero y los indecisos.',
+    optionD: 'Los vivos, los muertos y los resucitados.',
     correctOption: QuestionOption.C,
     order: 23,
   },
   {
     question:
-      'Según el capítulo 12, ¿cuántos grupos de personas quedarán finalmente al final de los tiempos?',
-    optionA: 'Uno',
-    optionB: 'Dos',
-    optionC: 'Tres',
-    optionD: 'Cuatro',
-    correctOption: QuestionOption.B,
+      '¿Qué sucede con el grupo de los indecisos al llegar el final de los tiempos, según el libro?',
+    optionA:
+      'Se convierten automáticamente en seguidores del Cordero.',
+    optionB: 'Permanecen indefinidamente entre ambos grupos.',
+    optionC: 'Son llevados al cielo para decidir después.',
+    optionD:
+      'Desaparece ese tercer grupo y finalmente solo quedan dos grupos.',
+    correctOption: QuestionOption.D,
     order: 24,
   },
 ];

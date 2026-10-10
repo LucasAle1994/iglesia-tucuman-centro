@@ -17,6 +17,7 @@ export class Game extends BaseEntity {
   @Column({
     type: 'enum',
     enum: GameStatus,
+    enumName: 'games_status_enum',
     default: GameStatus.READY,
   })
   status!: GameStatus;
@@ -44,6 +45,30 @@ export class Game extends BaseEntity {
     nullable: true,
   })
   finishedAt!: Date | null;
+
+  @ApiProperty({
+    description: 'Indica si los resultados fueron revelados por administración.',
+    example: false,
+    default: false,
+  })
+  @Column({
+    name: 'results_revealed',
+    type: 'boolean',
+    default: false,
+  })
+  resultsRevealed!: boolean;
+
+  @ApiProperty({
+    description: 'Fecha y hora en que administración inició la presentación de ganadores.',
+    example: '2026-10-09T22:30:00.000Z',
+    nullable: true,
+  })
+  @Column({
+    name: 'winner_presentation_started_at',
+    type: 'timestamptz',
+    nullable: true,
+  })
+  winnerPresentationStartedAt!: Date | null;
 
   @OneToMany(() => GameQuestion, (question) => question.game)
   questions!: GameQuestion[];

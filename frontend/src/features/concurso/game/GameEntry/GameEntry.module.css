@@ -1,0 +1,443 @@
+@font-face {
+  font-family: "AdamdDisplay";
+  src: url("/fonts/adamd.otf") format("opentype");
+  font-display: swap;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background-image:
+    linear-gradient(rgba(10, 18, 31, 0.28), rgba(7, 15, 27, 0.36)),
+    url("/images/cuenta-regresiva/background-stars.png");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 18%, rgba(125, 175, 255, 0.2), transparent 30%);
+  pointer-events: none;
+}
+
+.card,
+.questionCard {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  background: rgba(10, 19, 31, 0.46);
+  border: 1px solid rgba(164, 198, 255, 0.18);
+  border-radius: 24px;
+  box-shadow: 0 24px 50px rgba(2, 7, 16, 0.32);
+  padding: 2rem 1.3rem;
+  backdrop-filter: blur(2px);
+}
+
+.card::before,
+.questionCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/cuenta-regresiva/background-portal.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card > *,
+.questionCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.kicker {
+  margin: 0 0 0.8rem;
+  color: #f2d38a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-family: "AdamdDisplay", serif;
+}
+
+.title {
+  margin: 0;
+  color: #f8fbff;
+  font-size: clamp(2.1rem, 4.3vw, 3.2rem);
+  line-height: 1.08;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+.subtitle {
+  margin-top: 0.9rem;
+  color: rgba(238, 245, 255, 0.82);
+  font-size: 1.04rem;
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+.portalGlow,
+.crowdGlow {
+  position: absolute;
+  inset: auto 10% 18% auto;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(156, 120, 255, 0.34), transparent 62%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.finalCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(7, 17, 28, 0.78), rgba(9, 18, 31, 0.88));
+}
+
+.finalCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.portalGlow {
+  background-image: url("/images/cuenta-regresiva/background-portal.png");
+  background-size: cover;
+  background-position: center;
+  inset: auto 0 0 auto;
+  width: 180px;
+  height: 180px;
+  opacity: 0.35;
+}
+
+.crowdGlow {
+  inset: auto auto 0 0;
+  width: 240px;
+  height: 120px;
+  opacity: 0.4;
+  background-image: url("/images/cuenta-regresiva/background-crowd.png");
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.8) brightness(1.2);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.entryError {
+  margin: 0;
+  color: #ffc0bd;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #edf3ff;
+  font-weight: 600;
+}
+
+.label span {
+  font-size: 0.9rem;
+  color: rgba(237, 243, 255, 0.8);
+}
+
+.label input {
+  width: 100%;
+  border: 1px solid rgba(179, 205, 255, 0.24);
+  border-radius: 14px;
+  background: rgba(13, 27, 42, 0.78);
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  color: #f4f8ff;
+  outline: none;
+}
+
+.label input::placeholder {
+  color: rgba(218, 231, 255, 0.62);
+}
+
+.primaryButton,
+.secondaryButton,
+.dangerButton,
+.optionButton {
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primaryButton:active,
+.secondaryButton:active,
+.dangerButton:active,
+.optionButton:active {
+  transform: translateY(1px);
+}
+
+.primaryButton {
+  margin-top: 0.5rem;
+  min-height: 52px;
+  background: linear-gradient(135deg, #d9b871, #b98a2e 55%, #f3d48f);
+  color: #162130;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  box-shadow: 0 12px 24px rgba(219, 183, 104, 0.2);
+}
+
+.questionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: min(92vh, 860px);
+  justify-content: center;
+  animation: questionEnter 140ms ease-out both;
+}
+
+.questionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.progressBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.progressLabel {
+  color: rgba(237, 243, 255, 0.8);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-family: "AdamdDisplay", serif;
+}
+
+.progressNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 0.32rem;
+  color: #edf3ff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.progressCurrent {
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.progressTotal {
+  color: rgba(237, 243, 255, 0.78);
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(246, 211, 138, 0.18);
+  border: 1px solid rgba(246, 211, 138, 0.65);
+  color: #ffe7a6;
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.questionBody {
+  padding: 0.5rem 0 0;
+}
+
+.questionText {
+  margin: 0;
+  color: #eff6ff;
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.optionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.optionButton {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  color: #edf3ff;
+  background: rgba(16, 30, 44, 0.82);
+  border: 1px solid rgba(147, 166, 213, 0.28);
+  min-height: 74px;
+  touch-action: manipulation;
+  transition: transform 120ms ease, opacity 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.optionButton:active:not(:disabled) {
+  transform: scale(0.985) translateY(1px);
+}
+
+.optionButton:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.optionButton:disabled:not(.optionSelected) {
+  opacity: 0.48;
+}
+
+.optionButton.optionSelected {
+  border-color: rgba(246, 211, 138, 0.82);
+  background: rgba(55, 51, 39, 0.9);
+  box-shadow: 0 0 0 1px rgba(246, 211, 138, 0.2), 0 8px 20px rgba(2, 7, 16, 0.22);
+  transform: scale(0.99);
+}
+
+.optionLetter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(203, 158, 88, 0.9), rgba(241, 214, 152, 0.9));
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.loadingBox {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(14, 24, 35, 0.7);
+  border: 1px solid rgba(172, 201, 255, 0.2);
+  color: rgba(237, 243, 255, 0.9);
+  text-align: center;
+}
+
+.warningOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 14, 0.72);
+  padding: 1rem;
+  z-index: 20;
+}
+
+.warningCard {
+  width: min(100%, 420px);
+  background: rgba(10, 17, 29, 0.96);
+  border: 1px solid rgba(196, 220, 255, 0.2);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 48px rgba(4, 8, 17, 0.52);
+}
+
+.warningTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #edf3ff;
+  font-family: "AdamdDisplay", serif;
+}
+
+.warningText {
+  margin: 0.8rem 0 1.2rem;
+  color: rgba(237, 243, 255, 0.8);
+  line-height: 1.5;
+}
+
+.warningActions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+@keyframes questionEnter {
+  from {
+    opacity: 0.82;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questionCard {
+    animation: none;
+  }
+
+  .optionButton {
+    transition: none;
+  }
+}
+
+.secondaryButton,
+.dangerButton {
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+}
+
+.secondaryButton {
+  background: rgba(184, 201, 224, 0.18);
+  color: #edf3ff;
+}
+
+.dangerButton {
+  background: linear-gradient(135deg, #cf4d4d, #9f2d2d);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0.9rem;
+  }
+
+  .card,
+  .questionCard {
+    padding: 1.3rem 1rem;
+  }
+
+  .optionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .questionCard {
+    min-height: auto;
+  }
+}
