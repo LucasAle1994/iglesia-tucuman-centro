@@ -68,9 +68,10 @@ export class SeederService implements OnModuleInit {
     const readyGame = await this.gameService.findReadyGame();
 
     if (!readyGame) {
-      throw new Error(
-        'No existe un Game en estado READY para sembrar las preguntas.',
+      this.logger.log(
+        'No existe un Game en estado READY; se omite la siembra de preguntas.',
       );
+      return;
     }
 
     const existingQuestionsCount =

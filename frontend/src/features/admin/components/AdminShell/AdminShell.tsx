@@ -12,6 +12,8 @@ import styles from "./AdminShell.module.css";
 const NAV_ITEMS = [
   { href: "/admin", label: "Panel" },
   { href: "/admin/participantes", label: "Participantes" },
+  { href: "/admin/concurso", label: "Concurso" },
+  { href: "/admin/concurso/historial", label: "Historial de concursos" },
 ];
 
 export default function AdminShell({

@@ -1,0 +1,519 @@
+@font-face {
+  font-family: "AdamdProjection";
+  src: url("/fonts/adamd.otf") format("opentype");
+  font-display: swap;
+}
+
+.page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  color: #f5f5f2;
+  isolation: isolate;
+  background-image:
+    linear-gradient(180deg, rgba(5, 12, 26, 0.56), rgba(6, 14, 31, 0.72)),
+    url("/images/cuenta-regresiva/background-stars.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(63, 122, 199, 0.24), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(77, 57, 133, 0.22), transparent 46%);
+  pointer-events: none;
+}
+
+.stage {
+  width: min(100%, 1200px);
+  text-align: center;
+  animation: stageReveal 650ms ease-out both;
+}
+
+.stageWithWinner .signal {
+  margin-bottom: 1.2rem;
+}
+
+.stageWithWinner .divider {
+  margin: 1.2rem auto 1.35rem;
+}
+
+.trophyGroup {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 3.8rem;
+  margin: 0 auto 1.65rem;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.22));
+}
+
+.trophy {
+  width: 2.15rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+}
+
+.trophySilver { color: #c8ced8; height: 2.35rem; }
+.trophyGold { color: #f0c75e; height: 3.45rem; width: 2.55rem; }
+.trophyBronze { color: #ad704b; height: 2.35rem; }
+
+.signalActive {
+  animation: trophyGlow 2.4s ease-in-out infinite;
+}
+
+.brand {
+  margin: 0;
+  color: #e5c77f;
+  font-family: "AdamdProjection", Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  text-shadow: 0 0 34px rgba(126, 162, 225, 0.32);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 18rem);
+  height: 1px;
+  margin: 2rem auto 2.25rem;
+  background: linear-gradient(90deg, transparent, rgba(206, 219, 241, 0.32), transparent);
+}
+
+.divider span {
+  width: 0.38rem;
+  height: 0.38rem;
+  transform: rotate(45deg);
+  background: #e5c77f;
+  box-shadow: 0 0 12px rgba(229, 199, 127, 0.48);
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0 auto;
+  color: #f6f7f7;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 750;
+  line-height: 1.12;
+  text-wrap: balance;
+  text-shadow: 0 3px 32px rgba(2, 7, 18, 0.46);
+}
+
+.message {
+  max-width: 42rem;
+  margin: 1.4rem auto 0;
+  color: rgba(238, 242, 249, 0.84);
+  font-size: 1.5rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.countdown {
+  margin: 1.15rem auto 0;
+  color: #e5c77f;
+  font-size: 4.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1;
+  text-shadow: 0 0 32px rgba(229, 199, 127, 0.2);
+}
+
+.emptyResults {
+  margin: 1.5rem auto 0;
+  color: #f6f7f7;
+  font-size: 1.25rem;
+}
+
+.presentationWaiting {
+  margin: 2rem auto 0;
+  animation: stageReveal 550ms ease-out both;
+}
+
+.presentationWaiting p {
+  margin: 0.8rem 0 0;
+  color: rgba(238, 242, 249, 0.78);
+  font-size: 1.2rem;
+}
+
+.winnerPresentation {
+  width: min(100%, 56rem);
+  margin: 1.35rem auto 0;
+  animation: winnerReveal 760ms cubic-bezier(0.2, 0.72, 0.25, 1) both;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.winnerPlace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: var(--place-metal);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 2.15rem;
+  font-weight: 850;
+  letter-spacing: 0.055em;
+  line-height: 1.1;
+  flex-direction: column;
+}
+
+.winnerMedal {
+  width: 2.2rem;
+  height: 2.7rem;
+  color: var(--place-metal);
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--place-metal) 28%, transparent));
+}
+
+.winnerPlace::after {
+  width: min(12rem, 48vw);
+  height: 1px;
+  margin-top: 0.1rem;
+  background: linear-gradient(90deg, transparent, var(--place-metal), transparent);
+  content: "";
+}
+
+.winnerName {
+  max-width: 100%;
+  margin: 0.8rem auto 0;
+  overflow-wrap: anywhere;
+  color: #f6f7f7;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 3.5rem;
+  font-weight: 750;
+  line-height: 1.12;
+  text-wrap: balance;
+  text-shadow: 0 3px 32px rgba(2, 7, 18, 0.46);
+  animation: winnerNameReveal 430ms 90ms ease-out both;
+}
+
+.winnerScore {
+  margin: 0.85rem 0 0;
+  color: rgba(238, 242, 249, 0.9);
+  font-size: 1.5rem;
+  animation: winnerScoreReveal 360ms 170ms ease-out both;
+}
+
+.place3 {
+  --place-metal: #d99563;
+}
+
+.place2 {
+  --place-metal: #b8bbc0;
+}
+
+.place1 {
+  --place-metal: #f0c75e;
+}
+
+.place1 .winnerName {
+  color: #f3d992;
+  font-size: 4.4rem;
+  text-shadow: 0 0 30px rgba(229, 199, 127, 0.22);
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem);
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.podiumComplete {
+  animation: podiumSettle 900ms cubic-bezier(0.18, 0.7, 0.24, 1) both;
+}
+
+.podiumPlace {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: initial;
+  gap: 0.9rem;
+  min-width: 0;
+  min-height: 5.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--place-metal) 42%, transparent);
+  border-left: 4px solid var(--place-metal);
+  background: rgba(6, 14, 31, 0.54);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.podiumMedal {
+  position: relative;
+  display: grid;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--place-metal) 74%, white);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--place-metal) 72%, white), var(--place-metal) 62%, color-mix(in srgb, var(--place-metal) 70%, black));
+  color: #17202b;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  line-height: 1;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.podiumMedal::after {
+  position: absolute;
+  z-index: -1;
+  bottom: -0.45rem;
+  left: 50%;
+  width: 1rem;
+  height: 0.75rem;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--place-metal) 66%, #26364c);
+  content: "";
+}
+
+.podiumLabel {
+  color: var(--place-metal);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.podiumIdentity {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.podiumName {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #f6f7f7;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.podiumScore {
+  color: rgba(238, 242, 249, 0.84);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.podiumPlace.place1 {
+  min-height: 6rem;
+  border-left-width: 6px;
+}
+
+.place1 {
+  --place-metal: #f0c75e;
+}
+
+.place2 {
+  --place-metal: #c8ced8;
+}
+
+.place3 {
+  --place-metal: #ad704b;
+}
+
+@keyframes podiumSettle {
+  from {
+    opacity: 0.5;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes winnerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes winnerNameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes winnerScoreReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edgeLight {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(218, 193, 133, 0.64), rgba(119, 167, 232, 0.38), transparent);
+  opacity: 0.74;
+}
+
+@keyframes stageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trophyGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.22));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 18px rgba(240, 199, 94, 0.3));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 2rem 1.25rem;
+  }
+
+  .trophyGroup {
+    height: 3rem;
+    gap: 0.3rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .trophy { width: 1.7rem; height: 2rem; }
+  .trophyGold { width: 2rem; height: 2.7rem; }
+  .trophySilver, .trophyBronze { height: 1.9rem; }
+
+  .brand {
+    font-size: 1.65rem;
+  }
+
+  .divider {
+    width: 11rem;
+    margin: 1.5rem auto 1.75rem;
+  }
+
+  .title {
+    font-size: 2.15rem;
+  }
+
+  .message {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+  }
+
+  .countdown {
+    margin-top: 0.9rem;
+    font-size: 3.25rem;
+  }
+
+  .winnerPresentation {
+    margin-top: 1rem;
+  }
+
+  .stageWithWinner .trophyGroup {
+    margin-bottom: 0.75rem;
+  }
+
+  .stageWithWinner .divider {
+    margin: 0.85rem auto 0.95rem;
+  }
+
+  .winnerPlace {
+    gap: 0.45rem;
+    font-size: 1.8rem;
+  }
+
+  .winnerMedal {
+    width: 1.85rem;
+    height: 2.3rem;
+  }
+
+  .winnerPlace::after {
+    margin-top: 0.1rem;
+  }
+
+  .winnerName {
+    margin-top: 0.65rem;
+    font-size: 2.35rem;
+  }
+
+  .winnerScore {
+    margin-top: 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .place1 .winnerName {
+    font-size: 2.9rem;
+  }
+
+  .podiumPlace,
+  .podiumPlace.place1 {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.7rem 0.75rem;
+  }
+
+  .podiumScore {
+    grid-column: 2;
+    margin-top: -0.1rem;
+    text-align: left;
+  }
+
+  .podiumMedal {
+    grid-row: span 2;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .signalActive,
+  .trophyGroup,
+  .presentationWaiting,
+  .winnerPresentation,
+  .podiumComplete,
+  .winnerName,
+  .winnerScore {
+    animation: none;
+  }
+}

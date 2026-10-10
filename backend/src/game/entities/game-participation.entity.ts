@@ -11,6 +11,7 @@ import {
 
 import { BaseEntity } from '../../participants/entities/base.entity';
 import { Participant } from '../../participants/entities/participant.entity';
+import { ParticipationStatus } from './enums/participation-status.enum';
 import { Game } from './game.entity';
 import { GameAnswer } from './game-answer.entity';
 
@@ -77,6 +78,20 @@ export class GameParticipation extends BaseEntity {
     nullable: true,
   })
   finishedAt!: Date | null;
+
+  @ApiProperty({
+    description: 'Estado de la participación.',
+    enum: ParticipationStatus,
+    example: ParticipationStatus.ACTIVE,
+  })
+  @Column({
+    name: 'status',
+    type: 'enum',
+    enum: ParticipationStatus,
+    enumName: 'game_participations_status_enum',
+    default: ParticipationStatus.ACTIVE,
+  })
+  status!: ParticipationStatus;
 
   @ApiProperty({
     description: 'Cantidad de respuestas correctas.',
